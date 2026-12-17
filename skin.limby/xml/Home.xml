@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LiMby home: tvOS tab bar at the top, the focused tab's content below (switches on focus, as on tvOS). -->
+<window>
+	<defaultcontrol always="false">9102</defaultcontrol>
+	<onload condition="String.IsEmpty(Window(Home).Property(limby.reiter))">SetProperty(limby.reiter,start,Home)</onload>
+	<controls>
+		<include>Hintergrund</include>
+
+		<!-- ===== Start: shelves ===== -->
+		<control type="grouplist" id="2000">
+			<left>0</left>
+			<top>125</top>
+			<width>960</width>
+			<height>595</height>
+			<itemgap>6</itemgap>
+			<scrolltime tween="cubic" easing="inout">250</scrolltime>
+			<usecontrolcoords>true</usecontrolcoords>
+			<onup>9102</onup>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),start)</visible>
+			<include>ReiterInhalt</include>
+			<!-- Abendprogramm and playlists: only when something has been added (detail page "Hinzufügen") -->
+			<control type="grouplist" id="2010">
+				<left>64</left>
+				<width>832</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>27</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<onup>9102</onup>
+				<ondown condition="[Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating]">2001</ondown>
+				<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + [Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2002</ondown>
+				<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + ![Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2003</ondown>
+				<visible>!String.IsEmpty(Window(Home).Property(limby.programm)) | !String.IsEmpty(Window(Home).Property(limby.playlists))</visible>
+				<control type="button" id="2011">
+					<ondown condition="[Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating]">2001</ondown>
+					<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + [Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2002</ondown>
+					<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + ![Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2003</ondown>
+					<top>14</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>Programme</label>
+					<onclick>RunScript(script.limby.helfer,programm)</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(limby.programm))</visible>
+				</control>
+				<control type="button" id="2012">
+					<ondown condition="[Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating]">2001</ondown>
+					<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + [Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2002</ondown>
+					<ondown condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + ![Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating]">2003</ondown>
+					<top>14</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>Playlists</label>
+					<onclick>RunScript(script.limby.helfer,playlists)</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(limby.playlists))</visible>
+				</control>
+			</control>
+			<control type="group">
+				<width>960</width>
+				<height>306</height>
+				<visible>Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating</visible>
+				<include content="Abschnitt"><param name="label" value="Weiterschauen" /></include>
+				<control type="list" id="2001">
+					<include content="Regal"><param name="id" value="2001" /></include>
+					<onup condition="Control.IsVisible(2010)">2010</onup>
+					<onup condition="!Control.IsVisible(2010)">9102</onup>
+					<ondown>2002</ondown>
+					<onclick condition="String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(ListItem.DBID,0)">RunScript(script.limby.helfer,folge,$INFO[ListItem.DBID],resume)</onclick>
+					<onclick condition="!String.IsEqual(ListItem.DBType,episode) | !Integer.IsGreater(ListItem.DBID,0)">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+					<content target="videos">library://video/emby_inprogressmixed_ae0c2c1c8ed848ebac5520765fb53995.xml/</content>
+				</control>
+			</control>
+			<control type="group">
+				<width>960</width>
+				<height>306</height>
+				<visible>Integer.IsGreater(Container(2002).NumItems,0) | Container(2002).IsUpdating</visible>
+				<include content="Abschnitt"><param name="label" value="Nächste Folgen" /></include>
+				<control type="list" id="2002">
+					<include content="Regal"><param name="id" value="2002" /></include>
+					<onup condition="[Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating]">2001</onup>
+					<onup condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + Control.IsVisible(2010)">2010</onup>
+					<onup condition="![Integer.IsGreater(Container(2001).NumItems,0) | Container(2001).IsUpdating] + !Control.IsVisible(2010)">9102</onup>
+					<ondown>2003</ondown>
+					<onclick condition="String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(ListItem.DBID,0)">RunScript(script.limby.helfer,folge,$INFO[ListItem.DBID],resume)</onclick>
+					<onclick condition="!String.IsEqual(ListItem.DBType,episode) | !Integer.IsGreater(ListItem.DBID,0)">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+					<content target="videos">library://video/emby_tvshows_Serien/nextepisodes.xml/</content>
+				</control>
+			</control>
+			<control type="group">
+				<width>960</width>
+				<height>306</height>
+				<visible>Integer.IsGreater(Container(2003).NumItems,0) | Container(2003).IsUpdating</visible>
+				<include content="Abschnitt"><param name="label" value="Neue Folgen" /></include>
+				<control type="list" id="2003">
+					<include content="Regal"><param name="id" value="2003" /></include>
+					<onup>2002</onup>
+					<ondown>2004</ondown>
+					<onclick>Action(Info)</onclick>
+					<content target="videos" limit="20">library://video/emby_tvshows_Serien/recentlyaddedepisodes.xml/</content>
+				</control>
+			</control>
+			<control type="group">
+				<width>960</width>
+				<height>306</height>
+				<visible>Integer.IsGreater(Container(2004).NumItems,0) | Container(2004).IsUpdating</visible>
+				<include content="Abschnitt"><param name="label" value="Neue Filme" /></include>
+				<control type="list" id="2004">
+					<include content="Regal"><param name="id" value="2004" /></include>
+					<onup>2003</onup>
+					<ondown>noop</ondown>
+					<onclick>Action(Info)</onclick>
+					<content target="videos" limit="20">library://video/emby_movies_Filme/recentlyadded.xml/</content>
+				</control>
+			</control>
+		</control>
+
+		<!-- ===== Serien ===== -->
+		<control type="panel" id="2100">
+			<include>PosterRaster</include>
+			<onup>9103</onup>
+			<onback>9103</onback>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),serien)</visible>
+			<include>ReiterInhalt</include>
+			<itemlayout width="172.8" height="288"><include>Poster</include></itemlayout>
+			<focusedlayout width="172.8" height="288"><include content="Poster"><param name="fokus" value="Control.HasFocus(2100)" /></include></focusedlayout>
+			<onclick>ActivateWindow(Videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick>
+			<content target="videos" sortby="sorttitle" sortorder="ascending">library://video/emby_tvshows_Serien/all.xml/</content>
+		</control>
+
+		<!-- ===== Filme ===== -->
+		<control type="panel" id="2200">
+			<include>PosterRaster</include>
+			<onup>9104</onup>
+			<onback>9104</onback>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),filme)</visible>
+			<include>ReiterInhalt</include>
+			<itemlayout width="172.8" height="288"><include>Poster</include></itemlayout>
+			<focusedlayout width="172.8" height="288"><include content="Poster"><param name="fokus" value="Control.HasFocus(2200)" /></include></focusedlayout>
+			<onclick>Action(Info)</onclick>
+			<content target="videos" sortby="sorttitle" sortorder="ascending">library://video/emby_movies_Filme/all.xml/</content>
+		</control>
+
+		<!-- ===== Videos, Rekorder, Internet: 16:9 cards, newest first ===== -->
+		<control type="panel" id="2300">
+			<include>KartenRaster</include>
+			<onup>9105</onup>
+			<onback>9105</onback>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),videos)</visible>
+			<include>ReiterInhalt</include>
+			<itemlayout width="288" height="264"><include>KarteQuer</include></itemlayout>
+			<focusedlayout width="288" height="264"><include content="KarteQuer"><param name="fokus" value="Control.HasFocus(2300)" /></include></focusedlayout>
+			<onclick>Action(Info)</onclick>
+			<content target="videos" sortby="dateadded" sortorder="descending">library://video/emby_movies_Heimvideos/all.xml/</content>
+		</control>
+		<control type="panel" id="2400">
+			<include>KartenRaster</include>
+			<onup>9106</onup>
+			<onback>9106</onback>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),rekorder)</visible>
+			<include>ReiterInhalt</include>
+			<itemlayout width="288" height="264"><include content="KarteQuer"><param name="angaben" value="$VAR[AngabenAufnahme]" /></include></itemlayout>
+			<focusedlayout width="288" height="264"><include content="KarteQuer"><param name="fokus" value="Control.HasFocus(2400)" /><param name="angaben" value="$VAR[AngabenAufnahme]" /></include></focusedlayout>
+			<onclick>Action(Info)</onclick>
+			<content target="videos" sortby="dateadded" sortorder="descending">library://video/emby_movies_TV_Aufnahmen/all.xml/</content>
+		</control>
+		<control type="panel" id="2500">
+			<include>KartenRaster</include>
+			<onup>9107</onup>
+			<onback>9107</onback>
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),internet)</visible>
+			<include>ReiterInhalt</include>
+			<itemlayout width="288" height="264"><include>KarteQuer</include></itemlayout>
+			<focusedlayout width="288" height="264"><include content="KarteQuer"><param name="fokus" value="Control.HasFocus(2500)" /></include></focusedlayout>
+			<onclick>Action(Info)</onclick>
+			<content target="videos" sortby="dateadded" sortorder="descending">library://video/emby_movies_Internet_Zeugs/all.xml/</content>
+		</control>
+
+		<!-- ===== Live-TV: channel cards, guide button ===== -->
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(limby.reiter),tv)</visible>
+			<include>ReiterInhalt</include>
+			<control type="grouplist" id="2599">
+				<left>64</left>
+				<top>133</top>
+				<width>832</width>
+				<height>50</height>
+				<orientation>horizontal</orientation>
+				<itemgap>20</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<onup>9108</onup>
+				<onback>9108</onback>
+				<ondown>2610</ondown>
+				<control type="button" id="2600">
+					<width>auto</width>
+					<include content="Knopf"><param name="hoehe" value="45" /><param name="rand" value="22" /></include>
+					<font>klein_fett</font>
+					<textoffsetx>24</textoffsetx>
+					<label>Programmübersicht</label>
+					<onclick>ActivateWindow(TVGuide)</onclick>
+				</control>
+				<!-- Pluto / Rakuten in groups (Olaf 01.11.): the main list stays short -->
+				<control type="button" id="2602">
+					<width>auto</width>
+					<include content="Knopf"><param name="hoehe" value="45" /><param name="rand" value="22" /></include>
+					<font>klein_fett</font>
+					<textoffsetx>24</textoffsetx>
+					<label>Weitere Sender</label>
+					<onclick>RunScript(script.limby.helfer,weitere)</onclick>
+				</control>
+				<!-- TV recordings on your own server: planned / running, series, finished ones -->
+				<control type="button" id="2604">
+					<width>auto</width>
+					<include content="Knopf"><param name="hoehe" value="45" /><param name="rand" value="22" /></include>
+					<font>klein_fett</font>
+					<textoffsetx>24</textoffsetx>
+					<label>Aufnahmen$INFO[Window(Home).Property(limby.aufn.anzahl),  ·  ,]</label>
+					<onclick>RunScript(script.limby.helfer,aufnahmen)</onclick>
+				</control>
+				<!-- Mediathek: alle öffentlich-rechtlichen Mediatheken – ansehen oder auf den Server laden -->
+				<control type="button" id="2605">
+					<width>auto</width>
+					<include content="Knopf"><param name="hoehe" value="45" /><param name="rand" value="22" /></include>
+					<font>klein_fett</font>
+					<textoffsetx>24</textoffsetx>
+					<label>Mediathek</label>
+					<onclick>ActivateWindow(Videos,plugin://plugin.video.limby.mediathek/,return)</onclick>
+				</control>
+			</control>
+			<!-- own channels (Abendprogramm, playlists) first, then Free TV; paths come from the helper -->
+			<control type="grouplist" id="2610">
+				<left>0</left>
+				<top>190</top>
+				<width>960</width>
+				<height>530</height>
+				<orientation>vertical</orientation>
+				<itemgap>0</itemgap>
+				<scrolltime tween="cubic" easing="inout">250</scrolltime>
+				<usecontrolcoords>true</usecontrolcoords>
+				<onup>2599</onup>
+				<onback>9108</onback>
+				<control type="list" id="2603">
+					<left>48</left>
+					<width>864</width>
+					<height>264</height>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="inout">250</scrolltime>
+					<!-- not by NumItems: Kodi does not fill a hidden list, so it would never appear -->
+					<visible>!String.IsEmpty(Window(Home).Property(limby.tv.mein))</visible>
+					<itemlayout width="288" height="264"><include content="KarteSender" /></itemlayout>
+					<focusedlayout width="288" height="264"><include content="KarteSender"><param name="fokus" value="Control.HasFocus(2603)" /></include></focusedlayout>
+					<onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
+					<content target="videos">$INFO[Window(Home).Property(limby.tv.mein)]</content>
+				</control>
+				<control type="panel" id="2601">
+					<left>48</left>
+					<width>864</width>
+					<height>530</height>
+					<orientation>vertical</orientation>
+					<scrolltime tween="cubic" easing="inout">250</scrolltime>
+					<itemlayout width="288" height="264"><include content="KarteSender" /></itemlayout>
+					<focusedlayout width="288" height="264"><include content="KarteSender"><param name="fokus" value="Control.HasFocus(2601)" /></include></focusedlayout>
+					<onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath])</onclick>
+					<content target="videos">$INFO[Window(Home).Property(limby.tv.fernsehen)]</content>
+				</control>
+			</control>
+		</control>
+
+		<include>Reiterleiste</include>
+	</controls>
+</window>

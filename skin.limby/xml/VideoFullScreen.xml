@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Full-screen video: only a quiet loading hint while the stream fills its buffer. -->
+<window>
+	<controls>
+		<control type="group">
+			<visible>Player.Caching</visible>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<include content="Laden"><param name="top" value="320" /></include>
+			<control type="label">
+				<left>0</left>
+				<top>384</top>
+				<width>960</width>
+				<height>30</height>
+				<font>klein_fett</font>
+				<align>center</align>
+				<textcolor>sekundaer</textcolor>
+				<label>Lädt …$INFO[Player.CacheLevel,  ,%]</label>
+			</control>
+		</control>
+	</controls>
+</window>

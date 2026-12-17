@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.uisounds.limby" version="1.0.0" name="LiMby Klick" provider-name="LiSoftware">
+	<extension point="kodi.resource.uisounds"/>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="de_DE">Nur ein kurzer Klick, keine Zisch- und Hinweistöne</summary>
+		<summary lang="en_GB">Short click only, no whoosh or notification sounds</summary>
+		<platform>all</platform>
+	</extension>
+</addon>

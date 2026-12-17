@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Keeps the LiMby splash on screen until the home screen is ready. -->
+<window>
+	<onload>ReplaceWindow(Home)</onload>
+	<controls>
+		<control type="image">
+			<width>960</width>
+			<height>720</height>
+			<texture>special://skin/extras/start.png</texture>
+		</control>
+	</controls>
+</window>

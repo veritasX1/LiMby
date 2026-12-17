@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="image" id="1">
+			<width>24</width>
+			<height>24</height>
+			<texture colordiffuse="text">kapsel12.png</texture>
+		</control>
+	</controls>
+</window>

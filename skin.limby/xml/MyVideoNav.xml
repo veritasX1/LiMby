@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Library pages below the home screen: seasons as posters, episodes as a shelf with the focused
+     episode's text below (large, for the tube TV), anything else as a tvOS list. -->
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<views>50,51,52,53</views>
+	<menucontrol>50</menucontrol>
+	<controls>
+		<include>Hintergrund</include>
+
+		<!-- header -->
+		<control type="label">
+			<left>64</left>
+			<top>40</top>
+			<width>832</width>
+			<height>54</height>
+			<font>titel</font>
+			<textcolor>text</textcolor>
+			<scroll>false</scroll>
+			<label>$VAR[SeitenTitel]</label>
+			<visible>!String.IsEqual(Container.PluginName,plugin.video.limby.mediathek) | String.IsEmpty(Container.PluginCategory)</visible>
+		</control>
+		<!-- Mediathek: the add-on names its pages (setPluginCategory: „ZDF · Serien“, „… · Staffel 26“) -->
+		<control type="label">
+			<left>64</left>
+			<top>40</top>
+			<width>832</width>
+			<height>54</height>
+			<font>titel</font>
+			<textcolor>text</textcolor>
+			<scroll>false</scroll>
+			<label>$INFO[Container.PluginCategory]</label>
+			<visible>String.IsEqual(Container.PluginName,plugin.video.limby.mediathek) + !String.IsEmpty(Container.PluginCategory)</visible>
+		</control>
+		<control type="label">
+			<left>64</left>
+			<top>100</top>
+			<width>832</width>
+			<height>30</height>
+			<font>text</font>
+			<textcolor>sekundaer</textcolor>
+			<scroll>false</scroll>
+			<label>$VAR[SeitenUntertitel]</label>
+		</control>
+
+		<!-- 50: plain list (folders, add-on menus, anything without pictures) -->
+		<control type="list" id="50">
+			<left>52</left>
+			<top>146</top>
+			<width>856</width>
+			<height>560</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="inout">200</scrolltime>
+			<viewtype label="Liste">list</viewtype>
+			<include>ReiterInhalt</include>
+			<itemlayout width="856" height="70"><include>Zeile</include></itemlayout>
+			<focusedlayout width="856" height="70"><include content="Zeile"><param name="fokus" value="Control.HasFocus(50)" /></include></focusedlayout>
+		</control>
+
+		<!-- 51: posters (seasons, shows, films) -->
+		<control type="panel" id="51">
+			<left>48</left>
+			<top>148</top>
+			<width>864</width>
+			<height>580</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="inout">250</scrolltime>
+			<viewtype label="Poster">wrap</viewtype>
+			<include>ReiterInhalt</include>
+			<itemlayout width="172.8" height="288"><include>Poster</include></itemlayout>
+			<focusedlayout width="172.8" height="288"><include content="Poster"><param name="fokus" value="Control.HasFocus(51)" /></include></focusedlayout>
+		</control>
+
+		<!-- 52: episodes -->
+		<control type="list" id="52">
+			<left>48</left>
+			<top>150</top>
+			<width>864</width>
+			<height>266</height>
+			<orientation>horizontal</orientation>
+			<scrolltime tween="cubic" easing="inout">250</scrolltime>
+			<preloaditems>2</preloaditems>
+			<viewtype label="Folgen">wide</viewtype>
+			<include>ReiterInhalt</include>
+			<itemlayout width="288" height="264">
+				<include content="KarteQuer"><param name="titel" value="$INFO[ListItem.Title]" /><param name="angaben" value="$VAR[FolgeKurz]" /></include>
+			</itemlayout>
+			<focusedlayout width="288" height="264">
+				<include content="KarteQuer"><param name="fokus" value="Control.HasFocus(52)" /><param name="titel" value="$INFO[ListItem.Title]" /><param name="angaben" value="$VAR[FolgeKurz]" /></include>
+			</focusedlayout>
+		</control>
+		<!-- 53: 16:9 cards, 3 per row, going down (Mediathek senders, Olaf 07.12.: „drei sender nebeneinander und dann weiter nach unten“) -->
+		<control type="panel" id="53">
+			<left>48</left>
+			<top>148</top>
+			<width>864</width>
+			<height>572</height>
+			<orientation>vertical</orientation>
+			<scrolltime tween="cubic" easing="inout">250</scrolltime>
+			<viewtype label="Raster">icons</viewtype>
+			<include>ReiterInhalt</include>
+			<!-- KarteQuer for picture and lift; its one-line texts stay empty, titles get two lines here (textbox – labels in list layouts do not wrap) (Michelle 07.12.: „James Bond 007 - St…“) -->
+			<itemlayout width="288" height="266">
+				<include content="KarteQuer"><param name="titel" value=" " /><param name="angaben" value=" " /></include>
+				<control type="group">
+					<control type="textbox">
+						<left>16</left>
+						<top>172</top>
+						<width>256</width>
+						<height>60</height>
+						<font>text_fett</font>
+						<textcolor>sekundaer</textcolor>
+						<autoscroll>false</autoscroll>
+						<label>$INFO[ListItem.Title]</label>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="textbox">
+						<left>16</left>
+						<top>172</top>
+						<width>256</width>
+						<height>60</height>
+						<font>text_fett</font>
+						<textcolor>sekundaer</textcolor>
+						<autoscroll>false</autoscroll>
+						<label>$VAR[KarteTitel]</label>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<left>16</left>
+						<top>237</top>
+						<width>256</width>
+						<height>24</height>
+						<font>klein</font>
+						<scroll>false</scroll>
+						<textcolor>tertiaer</textcolor>
+						<selectedcolor>tertiaer</selectedcolor>
+						<label>S$INFO[ListItem.Season], F$INFO[ListItem.Episode]$INFO[ListItem.TVShowTitle, · ,]</label>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<left>16</left>
+						<top>237</top>
+						<width>256</width>
+						<height>24</height>
+						<font>klein</font>
+						<scroll>false</scroll>
+						<textcolor>tertiaer</textcolor>
+						<selectedcolor>tertiaer</selectedcolor>
+						<label>$VAR[KarteAngaben]</label>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+				</control>
+			</itemlayout>
+			<focusedlayout width="288" height="266">
+				<include content="KarteQuer"><param name="fokus" value="Control.HasFocus(53)" /><param name="titel" value=" " /><param name="angaben" value=" " /></include>
+				<control type="group">
+					<animation effect="slide" end="0,7" time="200" tween="cubic" easing="inout" condition="Control.HasFocus(53)">Conditional</animation>
+					<control type="textbox">
+						<left>16</left>
+						<top>172</top>
+						<width>256</width>
+						<height>60</height>
+						<font>text_fett</font>
+						<textcolor>text</textcolor>
+						<autoscroll>false</autoscroll>
+						<label>$INFO[ListItem.Title]</label>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="textbox">
+						<left>16</left>
+						<top>172</top>
+						<width>256</width>
+						<height>60</height>
+						<font>text_fett</font>
+						<textcolor>text</textcolor>
+						<autoscroll>false</autoscroll>
+						<label>$VAR[KarteTitel]</label>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<left>16</left>
+						<top>237</top>
+						<width>256</width>
+						<height>24</height>
+						<font>klein</font>
+						<scroll>false</scroll>
+						<textcolor>sekundaer</textcolor>
+						<selectedcolor>sekundaer</selectedcolor>
+						<label>S$INFO[ListItem.Season], F$INFO[ListItem.Episode]$INFO[ListItem.TVShowTitle, · ,]</label>
+						<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+					<control type="label">
+						<left>16</left>
+						<top>237</top>
+						<width>256</width>
+						<height>24</height>
+						<font>klein</font>
+						<scroll>false</scroll>
+						<textcolor>sekundaer</textcolor>
+						<selectedcolor>sekundaer</selectedcolor>
+						<label>$VAR[KarteAngaben]</label>
+						<visible>!String.IsEqual(ListItem.DBType,episode)</visible>
+					</control>
+				</control>
+			</focusedlayout>
+		</control>
+		<control type="group">
+			<left>64</left>
+			<top>440</top>
+			<visible>Container.Content(episodes)</visible>
+			<include>ReiterInhalt</include>
+			<control type="label">
+				<width>832</width>
+				<height>34</height>
+				<font>ueberschrift</font>
+				<textcolor>text</textcolor>
+				<scroll>false</scroll>
+				<label>$INFO[ListItem.Episode,Folge , · ]$INFO[ListItem.Title]</label>
+			</control>
+			<control type="label">
+				<top>40</top>
+				<width>832</width>
+				<height>30</height>
+				<font>text</font>
+				<textcolor>sekundaer</textcolor>
+				<scroll>false</scroll>
+				<label>$VAR[FolgeAngaben]</label>
+			</control>
+			<control type="textbox">
+				<top>80</top>
+				<width>832</width>
+				<height>116</height>
+				<font>text</font>
+				<textcolor>sekundaer</textcolor>
+				<autoscroll>false</autoscroll>
+				<label>$INFO[ListItem.Plot]</label>
+			</control>
+		</control>
+	</controls>
+</window>

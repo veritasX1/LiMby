@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add-on settings (Emby, LiMby helper): settings page plus OK / Abbrechen / Standard. -->
+<window>
+	<defaultcontrol>3</defaultcontrol>
+	<controls>
+		<include content="EinstellungsSeite"><param name="titel" value="$INFO[Control.GetLabel(2)]" /></include>
+		<control type="grouplist" id="9000">
+			<left>52</left>
+			<top>580</top>
+			<width>264</width>
+			<height>130</height>
+			<itemgap>6</itemgap>
+			<onup>3</onup>
+			<onright>5</onright>
+			<include content="AlarmKnopf"><param name="id" value="28" /></include>
+			<include content="AlarmKnopf"><param name="id" value="29" /></include>
+			<include content="AlarmKnopf"><param name="id" value="30" /></include>
+		</control>
+	</controls>
+</window>

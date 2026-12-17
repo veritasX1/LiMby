@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Long text (changelogs, Emby notes): black page, title and text. -->
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<controls>
+		<include>Hintergrund</include>
+		<control type="label" id="1">
+			<left>64</left>
+			<top>40</top>
+			<width>832</width>
+			<height>54</height>
+			<font>titel</font>
+			<textcolor>text</textcolor>
+			<scroll>false</scroll>
+		</control>
+		<control type="textbox" id="5">
+			<left>64</left>
+			<top>120</top>
+			<width>832</width>
+			<height>550</height>
+			<font>text</font>
+			<textcolor>sekundaer</textcolor>
+			<pagecontrol>60</pagecontrol>
+		</control>
+		<control type="scrollbar" id="60">
+			<left>932</left>
+			<top>120</top>
+			<width>6</width>
+			<height>550</height>
+			<texturesliderbackground />
+			<texturesliderbar border="3" colordiffuse="tertiaer">kapsel8.png</texturesliderbar>
+			<texturesliderbarfocus border="3" colordiffuse="text">kapsel8.png</texturesliderbarfocus>
+			<orientation>vertical</orientation>
+		</control>
+	</controls>
+</window>

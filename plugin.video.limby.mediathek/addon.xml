@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.limby.mediathek" name="Mediathek" version="1.0.0" provider-name="LiSoftware">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+	</requires>
+	<extension point="xbmc.python.pluginsource" library="default.py">
+		<provides>video</provides>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="de_DE">Öffentlich-rechtliche Mediatheken durchsuchen, ansehen und auf den Server laden (Emby Filme/Serien)</summary>
+		<description lang="de_DE">Nutzt den eigenen LiMby-Aufnahme-Server (server/limby-aufnahme). Adresse und Schlüssel in den Einstellungen von „LiMby Helfer“.</description>
+		<platform>all</platform>
+	</extension>
+</addon>

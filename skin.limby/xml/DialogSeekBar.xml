@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- While seeking or paused: the same panel without buttons. -->
+<window>
+	<visible>[Player.Seeking | Player.HasPerformedSeek(3) | Player.Paused | Player.Forwarding | Player.Rewinding] + !Window.IsActive(videoosd) + !Window.IsActive(fullscreeninfo) + Player.HasVideo + Window.IsActive(fullscreenvideo)</visible>
+	<controls>
+		<include>Tafel</include>
+	</controls>
+</window>

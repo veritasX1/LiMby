@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.limby" version="0.1.0" name="LiMby" provider-name="LiSoftware">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+	</requires>
+	<!-- One 4:3 canvas: Kodi stretches it onto the 16:9 output, the tube TV squeezes it back. -->
+	<extension point="xbmc.gui.skin" effectslowdown="1" debugging="false">
+		<res width="960" height="720" aspect="4:3" default="true" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="de_DE">Emby auf dem Fernseher, gestaltet nach Apples tvOS-Richtlinien</summary>
+		<summary lang="en_GB">Emby on the TV, designed after Apple's tvOS guidelines</summary>
+		<description lang="de_DE">Eigene Oberfläche für Kodi mit Emby, gestaltet nach tvOS (4:3-Fläche, 16:9-Fassung per tools/breit169.py).</description>
+		<platform>all</platform>
+		<license>Oberfläche: privat. Schrift Inter: SIL Open Font License 1.1</license>
+		<assets>
+			<icon>resources/icon.png</icon>
+		</assets>
+	</extension>
+</addon>

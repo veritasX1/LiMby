@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Inter in place of SF Pro. Sizes from the reference app (sp) at 4/3 units per dp. -->
+<fonts>
+	<fontset id="Default" idloc="31390">
+		<font><name>titel</name><filename>Inter-Bold.ttf</filename><size>43</size></font>
+		<font><name>gross</name><filename>Inter-Bold.ttf</filename><size>34</size></font>
+		<font><name>ueberschrift</name><filename>Inter-SemiBold.ttf</filename><size>27</size></font>
+		<font><name>text</name><filename>Inter-Medium.ttf</filename><size>23</size></font>
+		<font><name>text_fett</name><filename>Inter-SemiBold.ttf</filename><size>23</size></font>
+		<font><name>reiter</name><filename>Inter-SemiBold.ttf</filename><size>21</size></font>
+		<font><name>klein</name><filename>Inter-Medium.ttf</filename><size>19</size></font>
+		<font><name>klein_fett</name><filename>Inter-SemiBold.ttf</filename><size>19</size></font>
+		<font><name>taste</name><filename>Inter-SemiBold.ttf</filename><size>27</size></font>
+		<!-- names Kodi itself asks for -->
+		<font><name>font10</name><filename>Inter-Medium.ttf</filename><size>19</size></font>
+		<font><name>font12</name><filename>Inter-Medium.ttf</filename><size>21</size></font>
+		<font><name>font13</name><filename>Inter-Medium.ttf</filename><size>23</size></font>
+		<font><name>font14</name><filename>Inter-SemiBold.ttf</filename><size>27</size></font>
+		<font><name>font30</name><filename>Inter-SemiBold.ttf</filename><size>27</size></font>
+		<font><name>font45</name><filename>Inter-Bold.ttf</filename><size>43</size></font>
+	</fontset>
+</fonts>

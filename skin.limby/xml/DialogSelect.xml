@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Choice list (audio track, subtitles, picture format, Emby questions): glass sheet from the right. -->
+<window>
+	<defaultcontrol always="true">3</defaultcontrol>
+	<controls>
+		<include>Abdunkeln</include>
+		<control type="group">
+			<include>BlattAuf</include>
+			<include>Blatt</include>
+			<include content="BlattTitel"><param name="id" value="1" /></include>
+			<control type="label" id="2">
+				<visible>false</visible>
+			</control>
+			<control type="list" id="3">
+				<left>512</left>
+				<top>108</top>
+				<width>408</width>
+				<height>496</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="inout">200</scrolltime>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<ondown>9001</ondown>
+				<itemlayout width="408" height="62"><include>BlattZeileNormal</include></itemlayout>
+				<focusedlayout width="408" height="62"><include content="BlattZeileFokus"><param name="id" value="3" /></include></focusedlayout>
+			</control>
+			<control type="list" id="6">
+				<left>512</left>
+				<top>108</top>
+				<width>408</width>
+				<height>496</height>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="inout">200</scrolltime>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<ondown>9001</ondown>
+				<!-- detail list: with a picture when the items have one (channel cards), else plain rows -->
+				<itemlayout width="408" height="76" condition="!String.IsEmpty(ListItem.Icon)"><include>BlattZeileBild</include></itemlayout>
+				<focusedlayout width="408" height="76" condition="!String.IsEmpty(ListItem.Icon)"><include content="BlattZeileBild"><param name="fokus" value="Control.HasFocus(6)" /></include></focusedlayout>
+				<itemlayout width="408" height="62"><include>BlattZeileNormal</include></itemlayout>
+				<focusedlayout width="408" height="62"><include content="BlattZeileFokus"><param name="id" value="6" /></include></focusedlayout>
+			</control>
+			<control type="grouplist" id="9001">
+				<left>520</left>
+				<top>616</top>
+				<width>392</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<onup>3</onup>
+				<include content="AlarmKnopf"><param name="id" value="5" /></include>
+				<include content="AlarmKnopf"><param name="id" value="8" /></include>
+				<include content="AlarmKnopf"><param name="id" value="7" /><param name="label" value="Abbrechen" /></include>
+			</control>
+		</control>
+	</controls>
+</window>

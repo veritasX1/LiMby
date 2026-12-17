@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LiMby: shared building blocks. Canvas 960 x 720 (4:3); the reference app dp x 4/3 = units. -->
+<includes>
+	<include file="IncludesReiter.xml" />
+	<include file="IncludesDialoge.xml" />
+	<include file="IncludesSpieler.xml" />
+
+	<constant name="Rand">64</constant>
+	<constant name="FokusZeit">200</constant>
+
+	<include name="Hintergrund">
+		<control type="image">
+			<width>960</width>
+			<height>720</height>
+			<texture colordiffuse="schwarz">weiss.png</texture>
+		</control>
+	</include>
+
+	<!-- tvOS focus lift: grow 10 % on Apple's ease-in-out curve -->
+	<include name="Heben">
+		<param name="fokus" />
+		<param name="mitte" />
+		<param name="stufe" default="110" />
+		<definition>
+			<animation effect="zoom" start="100" end="$PARAM[stufe]" center="$PARAM[mitte]" time="200" tween="cubic" easing="inout" condition="$PARAM[fokus]">Conditional</animation>
+		</definition>
+	</include>
+
+	<include name="Schatten">
+		<param name="left" />
+		<param name="top" />
+		<param name="width" />
+		<param name="height" />
+		<param name="fokus" />
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<texture border="40">schatten.png</texture>
+				<visible>$PARAM[fokus]</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Resume bar: white capsule on a dark capsule, bottom of the picture (tvOS "Up Next") -->
+	<include name="Fortschritt">
+		<param name="left" />
+		<param name="top" />
+		<param name="width" />
+		<definition>
+			<control type="progress">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>8</height>
+				<texturebg border="4" colordiffuse="spur_dunkel">kapsel8.png</texturebg>
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+				<info>ListItem.PercentPlayed</info>
+				<visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,97)</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- 16:9 card with title and details below, as the reference app's Karte.kt. Item 288 x 264. -->
+	<include name="KarteQuer">
+		<param name="fokus" default="false" />
+		<param name="bild" default="$VAR[KarteBild]" />
+		<param name="titel" default="$VAR[KarteTitel]" />
+		<param name="angaben" default="$VAR[KarteAngaben]" />
+		<definition>
+			<control type="group">
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="144,86" /></include>
+				<include content="Schatten">
+					<param name="left" value="-24" /><param name="top" value="-26" /><param name="width" value="336" /><param name="height" value="224" />
+					<param name="fokus" value="$PARAM[fokus]" />
+				</include>
+				<control type="image">
+					<left>16</left>
+					<top>14</top>
+					<width>256</width>
+					<height>144</height>
+					<texture border="16" colordiffuse="zelle">ecke16.png</texture>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>14</top>
+					<width>256</width>
+					<height>144</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="maske_karte.png">$PARAM[bild]</texture>
+				</control>
+				<include content="Fortschritt"><param name="left" value="32" /><param name="top" value="137" /><param name="width" value="224" /></include>
+			</control>
+			<control type="group">
+				<animation effect="slide" end="0,7" time="200" tween="cubic" easing="inout" condition="$PARAM[fokus]">Conditional</animation>
+				<control type="label">
+					<left>16</left>
+					<top>174</top>
+					<width>256</width>
+					<height>28</height>
+					<font>text_fett</font>
+					<scroll>false</scroll>
+					<textcolor>sekundaer</textcolor>
+					<selectedcolor>sekundaer</selectedcolor>
+					<label>$PARAM[titel]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>16</left>
+					<top>174</top>
+					<width>256</width>
+					<height>28</height>
+					<font>text_fett</font>
+					<scroll>false</scroll>
+					<textcolor>text</textcolor>
+					<selectedcolor>text</selectedcolor>
+					<label>$PARAM[titel]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>16</left>
+					<top>207</top>
+					<width>256</width>
+					<height>24</height>
+					<font>klein</font>
+					<scroll>false</scroll>
+					<textcolor>tertiaer</textcolor>
+					<selectedcolor>tertiaer</selectedcolor>
+					<label>$PARAM[angaben]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>16</left>
+					<top>207</top>
+					<width>256</width>
+					<height>24</height>
+					<font>klein</font>
+					<scroll>false</scroll>
+					<textcolor>sekundaer</textcolor>
+					<selectedcolor>sekundaer</selectedcolor>
+					<label>$PARAM[angaben]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- 2:3 poster with the title below. Item 172.8 x 280. -->
+	<include name="Poster">
+		<param name="fokus" default="false" />
+		<definition>
+			<control type="group">
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="86.5,119.5" /></include>
+				<include content="Schatten">
+					<param name="left" value="-24" /><param name="top" value="-26" /><param name="width" value="221" /><param name="height" value="291" />
+					<param name="fokus" value="$PARAM[fokus]" />
+				</include>
+				<control type="image">
+					<left>16</left>
+					<top>14</top>
+					<width>141</width>
+					<height>211</height>
+					<texture border="16" colordiffuse="zelle">ecke16.png</texture>
+				</control>
+				<control type="label">
+					<left>28</left>
+					<top>14</top>
+					<width>117</width>
+					<height>211</height>
+					<font>klein_fett</font>
+					<align>center</align>
+					<aligny>center</aligny>
+					<wrapmultiline>true</wrapmultiline>
+					<textcolor>sekundaer</textcolor>
+					<selectedcolor>sekundaer</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>String.IsEmpty(ListItem.Art(poster))</visible>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>14</top>
+					<width>141</width>
+					<height>211</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="maske_poster.png">$INFO[ListItem.Art(poster)]</texture>
+				</control>
+				<include content="Fortschritt"><param name="left" value="28" /><param name="top" value="208" /><param name="width" value="117" /></include>
+			</control>
+			<control type="label">
+				<left>16</left>
+				<top>239</top>
+				<width>141</width>
+				<height>24</height>
+				<font>klein_fett</font>
+				<scroll>false</scroll>
+				<textcolor>tertiaer</textcolor>
+				<selectedcolor>tertiaer</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>!$PARAM[fokus]</visible>
+			</control>
+			<control type="label">
+				<left>16</left>
+				<top>246</top>
+				<width>141</width>
+				<height>24</height>
+				<font>klein_fett</font>
+				<scroll>false</scroll>
+				<textcolor>text</textcolor>
+				<selectedcolor>text</selectedcolor>
+				<label>$INFO[ListItem.Label]</label>
+				<visible>$PARAM[fokus]</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- tab content fades in when its tab gets focus -->
+	<include name="ReiterInhalt">
+		<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+	</include>
+
+	<!-- horizontal shelf of 16:9 cards, three per screen -->
+	<include name="Regal">
+		<param name="id" />
+		<definition>
+			<left>48</left>
+			<top>40</top>
+			<width>864</width>
+			<height>266</height>
+			<orientation>horizontal</orientation>
+			<scrolltime tween="cubic" easing="inout">250</scrolltime>
+			<preloaditems>2</preloaditems>
+			<itemlayout width="288" height="264"><include>KarteQuer</include></itemlayout>
+			<focusedlayout width="288" height="264"><include content="KarteQuer"><param name="fokus" value="Control.HasFocus($PARAM[id])" /></include></focusedlayout>
+		</definition>
+	</include>
+
+	<include name="PosterRaster">
+		<left>48</left>
+		<top>125</top>
+		<width>864</width>
+		<height>595</height>
+		<orientation>vertical</orientation>
+		<scrolltime tween="cubic" easing="inout">250</scrolltime>
+		<preloaditems>1</preloaditems>
+	</include>
+
+	<include name="KartenRaster">
+		<left>48</left>
+		<top>125</top>
+		<width>864</width>
+		<height>595</height>
+		<orientation>vertical</orientation>
+		<scrolltime tween="cubic" easing="inout">250</scrolltime>
+		<preloaditems>1</preloaditems>
+	</include>
+
+	<!-- channel: logo on a dark card, channel name and what runs now -->
+	<include name="KarteSender">
+		<param name="fokus" default="false" />
+		<definition>
+			<include content="KarteQuer">
+				<param name="fokus" value="$PARAM[fokus]" />
+				<param name="bild" value="" />
+				<param name="titel" value="$INFO[ListItem.ChannelNumberLabel,,  ]$INFO[ListItem.ChannelName]" />
+				<param name="angaben" value="$VAR[AngabenSender]" />
+			</include>
+			<!-- light tile behind the logo, as channel tiles in the tvOS TV app: dark logos stay readable -->
+			<control type="image">
+				<left>16</left>
+				<top>14</top>
+				<width>256</width>
+				<height>144</height>
+				<texture border="16" colordiffuse="logo_grund">ecke16.png</texture>
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="144,86" /></include>
+				<visible>!String.Contains(ListItem.Icon,limby-karte)</visible>
+			</control>
+			<control type="image">
+				<left>56</left>
+				<top>36</top>
+				<width>176</width>
+				<height>100</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Icon]</texture>
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="144,86" /></include>
+				<visible>!String.Contains(ListItem.Icon,limby-karte)</visible>
+			</control>
+			<!-- own programmes / playlists: their colour card fills the whole tile (rounded corners in the PNG) -->
+			<control type="image">
+				<left>16</left>
+				<top>14</top>
+				<width>256</width>
+				<height>144</height>
+				<texture background="true">$INFO[ListItem.Icon]</texture>
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="144,86" /></include>
+				<visible>String.Contains(ListItem.Icon,limby-karte)</visible>
+			</control>
+		</definition>
+	</include>
+
+	<!-- tvOS table row: rounded cell that turns white and lifts slightly on focus. Item 856 x 70. -->
+	<include name="Zeile">
+		<param name="fokus" default="false" />
+		<definition>
+			<control type="group">
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="428,35" /><param name="stufe" value="103" /></include>
+				<control type="image">
+					<left>12</left>
+					<top>4</top>
+					<width>832</width>
+					<height>62</height>
+					<texture border="16" colordiffuse="text">ecke16.png</texture>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>36</left>
+					<top>4</top>
+					<width>440</width>
+					<height>62</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>text</textcolor>
+					<selectedcolor>text</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>36</left>
+					<top>4</top>
+					<width>440</width>
+					<height>62</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>schwarz</textcolor>
+					<selectedcolor>schwarz</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>440</left>
+					<top>4</top>
+					<width>380</width>
+					<height>62</height>
+					<font>text</font>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>sekundaer</textcolor>
+					<selectedcolor>sekundaer</selectedcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>440</left>
+					<top>4</top>
+					<width>380</width>
+					<height>62</height>
+					<font>text</font>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>99000000</textcolor>
+					<selectedcolor>99000000</selectedcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- Section heading above a shelf (tvOS "Up Next") -->
+	<include name="Abschnitt">
+		<param name="label" />
+		<param name="top" default="0" />
+		<definition>
+			<control type="label">
+				<left>64</left>
+				<top>$PARAM[top]</top>
+				<width>832</width>
+				<height>34</height>
+				<font>ueberschrift</font>
+				<textcolor>text</textcolor>
+				<selectedcolor>text</selectedcolor>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- tvOS button: translucent capsule; focused white with dark text, lifted -->
+	<include name="KontextKnopf">
+				<width>408</width>
+				<height>56</height>
+				<font>text_fett</font>
+				<textoffsetx>20</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>text</textcolor>
+				<focusedcolor>schwarz</focusedcolor>
+				<texturefocus border="13" colordiffuse="text">ecke13.png</texturefocus>
+				<texturenofocus />
+				<animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="inout">Focus</animation>
+				<animation effect="zoom" start="104" end="100" center="auto" time="200" tween="cubic" easing="inout">Unfocus</animation>
+	</include>
+
+	<variable name="KontextProgramm">
+		<value condition="String.IsEqual(Window(Home).Property(limby.k.typ),episode)">Serie zu Programm …</value>
+		<value>Zu Programm …</value>
+	</variable>
+
+	<include name="Knopf">
+		<param name="hoehe" default="61" />
+		<param name="rand" default="30" />
+		<definition>
+			<height>$PARAM[hoehe]</height>
+			<font>text_fett</font>
+			<textoffsetx>37</textoffsetx>
+			<align>center</align>
+			<aligny>center</aligny>
+			<textcolor>text</textcolor>
+			<focusedcolor>schwarz</focusedcolor>
+			<disabledcolor>tertiaer</disabledcolor>
+			<texturefocus border="$PARAM[rand]" colordiffuse="text">kapsel$PARAM[hoehe].png</texturefocus>
+			<texturenofocus border="$PARAM[rand]" colordiffuse="knopf">kapsel$PARAM[hoehe].png</texturenofocus>
+			<animation effect="zoom" start="100" end="108" center="auto" time="200" tween="cubic" easing="inout">Focus</animation>
+			<animation effect="zoom" start="108" end="100" center="auto" time="200" tween="cubic" easing="inout">Unfocus</animation>
+		</definition>
+	</include>
+
+	<variable name="SymbolSpielen">
+		<value condition="Player.Paused | Player.Forwarding | Player.Rewinding">symbol_play.png</value>
+		<value>symbol_pause.png</value>
+	</variable>
+	<!-- TV recordings: slots written by the helper (aufnahme.markierungen). Kodi 21 does not resolve
+	     $INFO[] in conditions, but compares two infolabels – so one slot per planned show. -->
+	<expression name="AufnahmeGeplant">[String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k1)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d1)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z1))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k2)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d2)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z2))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k3)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d3)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z3))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k4)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d4)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z4))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k5)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d5)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z5))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k6)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d6)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z6))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k7)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d7)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z7))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k8)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d8)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z8))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k9)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d9)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z9))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k10)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d10)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z10))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k11)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d11)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z11))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k12)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d12)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z12))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k13)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d13)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z13))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k14)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d14)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z14))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k15)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d15)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z15))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k16)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d16)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z16))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k17)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d17)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z17))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k18)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d18)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z18))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k19)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d19)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z19))] | [String.IsEqual(ListItem.ChannelName,Window(Home).Property(limby.aufn.k20)) + String.IsEqual(ListItem.StartDate,Window(Home).Property(limby.aufn.d20)) + String.IsEqual(ListItem.StartTime,Window(Home).Property(limby.aufn.z20))]</expression>
+	<expression name="AufnahmeLaeuftJetzt">String.IsEqual(VideoPlayer.ChannelName,Window(Home).Property(limby.aufn.l1)) | String.IsEqual(VideoPlayer.ChannelName,Window(Home).Property(limby.aufn.l2)) | String.IsEqual(VideoPlayer.ChannelName,Window(Home).Property(limby.aufn.l3))</expression>
+	<expression name="AufnahmeMoeglichJetzt">VideoPlayer.Content(livetv) + !String.Contains(Window(Home).Property(limby.aufn.lokal),VideoPlayer.ChannelName)</expression>
+
+	<variable name="KnopfName">
+		<value condition="Control.HasFocus(600) + Player.Paused">Weiter</value>
+		<value condition="Control.HasFocus(600)">Pause</value>
+		<value condition="Control.HasFocus(604)">Vorherige Folge</value>
+		<value condition="Control.HasFocus(605)">Nächste Folge$INFO[VideoPlayer.Next.Title,  ·  ,]</value>
+		<value condition="Control.HasFocus(606) + $EXP[AufnahmeLaeuftJetzt]">● Nimmt auf</value>
+		<value condition="Control.HasFocus(606)">Aufnehmen</value>
+		<value condition="Control.HasFocus(601)">Tonspur</value>
+		<value condition="Control.HasFocus(602)">Untertitel</value>
+		<value condition="Control.HasFocus(603)">Bildformat$INFO[Window(Home).Property(limby.bildformat),  ·  ,]</value>
+	</variable>
+
+	<!-- busy indicator: a ring segment that turns, as the tvOS spinner -->
+	<include name="Laden">
+		<param name="top" default="330" />
+		<definition>
+			<control type="image">
+				<left>456</left>
+				<top>$PARAM[top]</top>
+				<width>48</width>
+				<height>48</height>
+				<texture colordiffuse="sekundaer">laden.png</texture>
+				<animation effect="rotate" end="-360" center="auto" time="1000" loop="true" reversible="false" condition="true">Conditional</animation>
+			</control>
+		</definition>
+	</include>
+
+	<variable name="KarteBild">
+		<value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="KarteTitel">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="KarteAngaben">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">S$INFO[ListItem.Season], F$INFO[ListItem.Episode]$INFO[ListItem.Title, · ,]</value>
+		<value>$INFO[ListItem.Year,, · ]$INFO[ListItem.Duration(mins),, Min.]</value>
+	</variable>
+	<variable name="DetailBild">
+		<value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="DetailTitel">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="DetailUntertitel">
+		<value condition="String.IsEqual(ListItem.DBType,episode)">Staffel $INFO[ListItem.Season], Folge $INFO[ListItem.Episode]$INFO[ListItem.Title,: ,]</value>
+	</variable>
+	<variable name="DetailAngaben">
+		<value condition="String.IsEqual(ListItem.DBType,tvshow)">$INFO[ListItem.Year,, · ]$INFO[ListItem.Property(TotalSeasons),, Staffeln · ]$INFO[ListItem.Property(TotalEpisodes),, Folgen]</value>
+		<value condition="String.IsEqual(ListItem.DBType,episode)">$INFO[ListItem.Duration(mins),, Min.]$INFO[ListItem.Premiered, · ,]</value>
+		<value>$INFO[ListItem.Year,, · ]$INFO[ListItem.Duration(mins),, Min.]$INFO[ListItem.Genre, · ,]</value>
+	</variable>
+	<variable name="DetailAbspielen">
+		<value condition="ListItem.IsResumable | !String.IsEmpty(Window(movieinformation).Property(limby.ab))">Von Anfang an</value>
+		<value>Abspielen</value>
+	</variable>
+	<variable name="SeitenTitel">
+		<value condition="Container.Content(episodes) | Container.Content(seasons)">$INFO[ListItem.TVShowTitle]</value>
+		<value>$INFO[Container.FolderName]</value>
+	</variable>
+	<variable name="SeitenUntertitel">
+		<value condition="Container.Content(episodes) + !String.IsEmpty(ListItem.Season)">Staffel $INFO[ListItem.Season]$INFO[Container.NumItems, · , Folgen]</value>
+		<!-- picture rows without seasons (Mediathek: senders, programmes, search results) – not „Staffel  · 28 Folgen“ -->
+		<value condition="Container.Content(episodes)">$INFO[Container.NumItems,, Titel]</value>
+		<value condition="Container.Content(seasons)">$INFO[Container.NumItems,, Staffeln]</value>
+		<value condition="Container.Content(tvshows) | Container.Content(movies)">$INFO[Container.NumItems,, Titel]</value>
+	</variable>
+	<variable name="FolgeKurz">
+		<value condition="Integer.IsGreater(ListItem.PlayCount,0)">Folge $INFO[ListItem.Episode] · gesehen</value>
+		<value>Folge $INFO[ListItem.Episode]$INFO[ListItem.Duration(mins), · , Min.]</value>
+	</variable>
+	<variable name="FolgeAngaben">
+		<value condition="ListItem.IsResumable">$INFO[ListItem.Duration(mins),, Min.]$INFO[ListItem.Premiered, · ,] · angefangen</value>
+		<value condition="Integer.IsGreater(ListItem.PlayCount,0)">$INFO[ListItem.Duration(mins),, Min.]$INFO[ListItem.Premiered, · ,] · gesehen</value>
+		<value>$INFO[ListItem.Duration(mins),, Min.]$INFO[ListItem.Premiered, · ,]</value>
+	</variable>
+	<variable name="AngabenAufnahme">
+		<value>$INFO[ListItem.Premiered,, · ]$INFO[ListItem.Duration(mins),, Min.]</value>
+	</variable>
+	<variable name="AngabenSender">
+		<value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.StartTime]  $INFO[ListItem.Title]</value>
+		<value>Kein Programm bekannt</value>
+	</variable>
+</includes>

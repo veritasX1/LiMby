@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- LiMby Klick: nur der kurze Klick beim Bewegen und Bestätigen, sonst Stille -->
+<sounds>
+  <actions>
+    <action>
+      <name>left</name>
+      <file>klick.wav</file>
+    </action>
+    <action>
+      <name>right</name>
+      <file>klick.wav</file>
+    </action>
+    <action>
+      <name>up</name>
+      <file>klick.wav</file>
+    </action>
+    <action>
+      <name>down</name>
+      <file>klick.wav</file>
+    </action>
+    <action>
+      <name>select</name>
+      <file>klick.wav</file>
+    </action>
+  </actions>
+  <windows>
+    <window>
+      <name>startup</name>
+      <activate></activate>
+    </window>
+  </windows>
+</sounds>

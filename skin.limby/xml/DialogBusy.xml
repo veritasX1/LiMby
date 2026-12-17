@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Waiting: only the turning spokes in the middle. -->
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
+			<include content="Laden"><param name="top" value="336" /></include>
+			<control type="progress" id="10">
+				<left>400</left>
+				<top>400</top>
+				<width>160</width>
+				<height>8</height>
+				<texturebg border="4" colordiffuse="spur">kapsel8.png</texturebg>
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+				<visible>Integer.IsGreater(System.Progressbar,0)</visible>
+			</control>
+		</control>
+	</controls>
+</window>

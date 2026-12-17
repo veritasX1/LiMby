@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dialogs: tvOS glass sheet from the right for lists and menus, centred alert for questions. -->
+<includes>
+	<include name="Abdunkeln">
+		<control type="image">
+			<width>960</width>
+			<height>720</height>
+			<texture colordiffuse="B3000000">weiss.png</texture>
+			<animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+		</control>
+	</include>
+
+	<include name="BlattAuf">
+		<animation effect="slide" start="60,0" end="0,0" time="250" tween="cubic" easing="out">WindowOpen</animation>
+		<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+		<animation effect="slide" start="0,0" end="60,0" time="200" tween="cubic" easing="in">WindowClose</animation>
+		<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	</include>
+
+	<include name="AlarmAuf">
+		<animation effect="zoom" start="94" end="100" center="480,360" time="250" tween="cubic" easing="out">WindowOpen</animation>
+		<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+		<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+	</include>
+
+	<!-- glass sheet on the right: 448 wide, full height -->
+	<include name="Blatt">
+		<control type="image">
+			<left>496</left>
+			<top>24</top>
+			<width>440</width>
+			<height>672</height>
+			<texture border="24" colordiffuse="F21C1C1E">ecke24.png</texture>
+		</control>
+	</include>
+
+	<include name="BlattTitel">
+		<param name="id" default="1" />
+		<param name="label" default="" />
+		<definition>
+			<control type="label" id="$PARAM[id]">
+				<left>528</left>
+				<top>52</top>
+				<width>376</width>
+				<height>40</height>
+				<font>ueberschrift</font>
+				<textcolor>text</textcolor>
+				<scroll>false</scroll>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- list row inside a sheet: white rounded cell on focus, tick for the chosen entry. Item 408 x 62. -->
+	<include name="BlattZeile">
+		<param name="fokus" default="false" />
+		<definition>
+			<control type="group">
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="204,31" /><param name="stufe" value="104" /></include>
+				<control type="image">
+					<left>4</left>
+					<top>3</top>
+					<width>400</width>
+					<height>56</height>
+					<texture border="13" colordiffuse="text">ecke13.png</texture>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>3</top>
+					<width>330</width>
+					<height>56</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>text</textcolor>
+					<focusedcolor>text</focusedcolor>
+					<selectedcolor>text</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>3</top>
+					<width>360</width>
+					<height>56</height>
+					<font>klein</font>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>sekundaer</textcolor>
+					<focusedcolor>sekundaer</focusedcolor>
+					<selectedcolor>sekundaer</selectedcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>!$PARAM[fokus] + !ListItem.IsSelected</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>3</top>
+					<width>330</width>
+					<height>56</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>schwarz</textcolor>
+					<focusedcolor>schwarz</focusedcolor>
+					<selectedcolor>schwarz</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>3</top>
+					<width>360</width>
+					<height>56</height>
+					<font>klein</font>
+					<align>right</align>
+					<aligny>center</aligny>
+					<scroll>false</scroll>
+					<textcolor>99000000</textcolor>
+					<focusedcolor>99000000</focusedcolor>
+					<selectedcolor>99000000</selectedcolor>
+					<label>$INFO[ListItem.Label2]</label>
+					<visible>$PARAM[fokus] + !ListItem.IsSelected</visible>
+				</control>
+				<control type="image">
+					<left>356</left>
+					<top>18</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="text">symbol_haken.png</texture>
+					<visible>!$PARAM[fokus] + ListItem.IsSelected</visible>
+				</control>
+				<control type="image">
+					<left>356</left>
+					<top>18</top>
+					<width>26</width>
+					<height>26</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="schwarz">symbol_haken.png</texture>
+					<visible>$PARAM[fokus] + ListItem.IsSelected</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<!-- row with a small picture on the left (channel cards when creating a programme/playlist) -->
+	<include name="BlattZeileBild">
+		<param name="fokus" default="false" />
+		<definition>
+			<control type="group">
+				<include content="Heben"><param name="fokus" value="$PARAM[fokus]" /><param name="mitte" value="204,38" /><param name="stufe" value="104" /></include>
+				<control type="image">
+					<left>4</left>
+					<top>3</top>
+					<width>400</width>
+					<height>70</height>
+					<texture border="13" colordiffuse="text">ecke13.png</texture>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+				<control type="image">
+					<left>14</left>
+					<top>10</top>
+					<width>100</width>
+					<height>56</height>
+					<aspectratio>keep</aspectratio>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>130</left>
+					<top>3</top>
+					<width>262</width>
+					<height>70</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<textcolor>text</textcolor>
+					<focusedcolor>text</focusedcolor>
+					<selectedcolor>text</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!$PARAM[fokus]</visible>
+				</control>
+				<control type="label">
+					<left>130</left>
+					<top>3</top>
+					<width>262</width>
+					<height>70</height>
+					<font>text_fett</font>
+					<aligny>center</aligny>
+					<textcolor>schwarz</textcolor>
+					<focusedcolor>schwarz</focusedcolor>
+					<selectedcolor>schwarz</selectedcolor>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>$PARAM[fokus]</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="BlattZeileNormal">
+		<include content="BlattZeile" />
+	</include>
+	<include name="BlattZeileFokus">
+		<param name="id" />
+		<definition>
+			<include content="BlattZeile"><param name="fokus" value="Control.HasFocus($PARAM[id])" /></include>
+		</definition>
+	</include>
+
+	<!-- centred alert (tvOS UIAlertController): title, message, capsule buttons -->
+	<include name="Alarm">
+		<control type="image">
+			<left>200</left>
+			<top>180</top>
+			<width>560</width>
+			<height>360</height>
+			<texture border="24" colordiffuse="F21C1C1E">ecke24.png</texture>
+		</control>
+	</include>
+
+	<!-- button in an alert or a sheet: capsule, white on focus -->
+	<include name="AlarmKnopf">
+		<param name="id" />
+		<param name="label" default="" />
+		<definition>
+			<control type="button" id="$PARAM[id]">
+				<width>auto</width>
+				<include content="Knopf"><param name="hoehe" value="56" /><param name="rand" value="28" /></include>
+				<textoffsetx>32</textoffsetx>
+				<label>$PARAM[label]</label>
+			</control>
+		</definition>
+	</include>
+
+	<!-- settings row: label left, value right; white rounded cell on focus -->
+	<include name="EinstellungZeile">
+		<param name="breite" default="544" />
+		<definition>
+			<width>$PARAM[breite]</width>
+			<height>56</height>
+			<font>text</font>
+			<textoffsetx>20</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>text</textcolor>
+			<focusedcolor>schwarz</focusedcolor>
+			<disabledcolor>tertiaer</disabledcolor>
+			<invalidcolor>sekundaer</invalidcolor>
+			<texturefocus border="13" colordiffuse="text">ecke13.png</texturefocus>
+			<texturenofocus />
+			<pulseonselect>false</pulseonselect>
+		</definition>
+	</include>
+
+	<include name="Einstellungsvorlagen">
+		<param name="breite" default="544" />
+		<param name="radiox" default="498" />
+		<definition>
+			<control type="button" id="7">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+				<label2 />
+			</control>
+			<control type="radiobutton" id="8">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+				<radioposx>$PARAM[radiox]</radioposx>
+				<radiowidth>26</radiowidth>
+				<radioheight>26</radioheight>
+				<textureradioonfocus colordiffuse="schwarz">symbol_haken.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="blau">symbol_haken.png</textureradioonnofocus>
+				<textureradioofffocus />
+				<textureradiooffnofocus />
+			</control>
+			<control type="spincontrolex" id="9">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+				<textureup /><textureupfocus /><texturedown /><texturedownfocus />
+				<textureupdisabled /><texturedowndisabled />
+				<spinwidth>1</spinwidth>
+				<spinheight>1</spinheight>
+				<spinposx>-4</spinposx>
+			</control>
+			<control type="image" id="11">
+				<height>2</height>
+				<width>$PARAM[breite]</width>
+				<texture colordiffuse="fuellung">weiss.png</texture>
+			</control>
+			<control type="edit" id="12">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+			</control>
+			<control type="sliderex" id="13">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+				<sliderwidth>160</sliderwidth>
+				<sliderheight>10</sliderheight>
+				<texturesliderbar border="5" colordiffuse="spur">kapsel10.png</texturesliderbar>
+				<textureslidernib colordiffuse="text">kapsel10.png</textureslidernib>
+				<textureslidernibfocus colordiffuse="schwarz">kapsel10.png</textureslidernibfocus>
+			</control>
+			<control type="label" id="14">
+				<width>$PARAM[breite]</width>
+				<height>44</height>
+				<font>klein_fett</font>
+				<textoffsetx>20</textoffsetx>
+				<aligny>bottom</aligny>
+				<textcolor>sekundaer</textcolor>
+				<label />
+			</control>
+			<control type="colorbutton" id="15">
+				<include content="EinstellungZeile"><param name="breite" value="$PARAM[breite]" /></include>
+				<colorwidth>26</colorwidth>
+				<colorheight>26</colorheight>
+				<texturecolormask>kapsel12.png</texturecolormask>
+				<texturecolordisabledmask>kapsel12.png</texturecolordisabledmask>
+			</control>
+		</definition>
+	</include>
+
+	<!-- full settings page (Kodi settings, add-on settings): title, areas left, rows right, help text below -->
+	<include name="EinstellungsSeite">
+		<param name="titel" default="$INFO[Control.GetLabel(2)]" />
+		<definition>
+			<include>Hintergrund</include>
+			<control type="label">
+				<left>64</left>
+				<top>40</top>
+				<width>832</width>
+				<height>54</height>
+				<font>titel</font>
+				<textcolor>text</textcolor>
+				<selectedcolor>text</selectedcolor>
+				<scroll>false</scroll>
+				<label>$PARAM[titel]</label>
+			</control>
+			<control type="label" id="2">
+				<visible>false</visible>
+			</control>
+			<control type="grouplist" id="3">
+				<left>52</left>
+				<top>120</top>
+				<width>264</width>
+				<height>460</height>
+				<itemgap>4</itemgap>
+				<onleft>noop</onleft>
+				<onright>5</onright>
+				<onup>noop</onup>
+				<ondown>20</ondown>
+			</control>
+			<control type="button" id="10">
+				<width>264</width>
+				<height>56</height>
+				<font>text_fett</font>
+				<textoffsetx>20</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>sekundaer</textcolor>
+				<focusedcolor>schwarz</focusedcolor>
+				<texturefocus border="13" colordiffuse="text">ecke13.png</texturefocus>
+				<texturenofocus />
+				<animation effect="zoom" start="100" end="104" center="auto" time="200" tween="cubic" easing="inout">Focus</animation>
+				<animation effect="zoom" start="104" end="100" center="auto" time="200" tween="cubic" easing="inout">Unfocus</animation>
+			</control>
+			<control type="grouplist" id="5">
+				<left>336</left>
+				<top>120</top>
+				<width>576</width>
+				<height>486</height>
+				<itemgap>4</itemgap>
+				<pagecontrol>60</pagecontrol>
+				<onleft>3</onleft>
+				<onright>noop</onright>
+				<onup>5</onup>
+				<ondown>5</ondown>
+				<scrolltime tween="cubic" easing="inout">200</scrolltime>
+			</control>
+			<include content="Einstellungsvorlagen"><param name="breite" value="560" /><param name="radiox" value="514" /></include>
+			<control type="scrollbar" id="60">
+				<left>924</left>
+				<top>120</top>
+				<width>6</width>
+				<height>486</height>
+				<texturesliderbackground />
+				<texturesliderbar border="3" colordiffuse="tertiaer">kapsel8.png</texturesliderbar>
+				<texturesliderbarfocus border="3" colordiffuse="text">kapsel8.png</texturesliderbarfocus>
+				<orientation>vertical</orientation>
+				<onleft>5</onleft>
+			</control>
+			<control type="textbox" id="6">
+				<left>356</left>
+				<top>624</top>
+				<width>540</width>
+				<height>72</height>
+				<font>klein</font>
+				<textcolor>sekundaer</textcolor>
+				<autoscroll time="3000" delay="6000" repeat="6000">true</autoscroll>
+			</control>
+			<control type="radiobutton" id="20">
+				<left>52</left>
+				<top>640</top>
+				<width>264</width>
+				<height>45</height>
+				<font>klein_fett</font>
+				<textoffsetx>20</textoffsetx>
+				<aligny>center</aligny>
+				<textcolor>sekundaer</textcolor>
+				<focusedcolor>schwarz</focusedcolor>
+				<texturefocus border="22" colordiffuse="text">kapsel45.png</texturefocus>
+				<texturenofocus border="22" colordiffuse="fuellung">kapsel45.png</texturenofocus>
+				<textureradioonfocus colordiffuse="unsichtbar">weiss.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="unsichtbar">weiss.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="unsichtbar">weiss.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="unsichtbar">weiss.png</textureradiooffnofocus>
+				<onclick>SettingsLevelChange</onclick>
+				<onup>3</onup>
+				<onright>5</onright>
+			</control>
+		</definition>
+	</include>
+
+</includes>

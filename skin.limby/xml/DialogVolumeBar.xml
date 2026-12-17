@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Volume: small glass capsule at the top right with a speaker and a bar. -->
+<window>
+	<visible>Window.IsActive(volumebar)</visible>
+	<controls>
+		<control type="group">
+			<left>656</left>
+			<top>40</top>
+			<animation effect="fade" time="200">WindowOpen</animation>
+			<animation effect="fade" time="200">WindowClose</animation>
+			<control type="image">
+				<width>240</width>
+				<height>56</height>
+				<texture border="28" colordiffuse="F22C2C2E">kapsel56.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>15</top>
+				<width>26</width>
+				<height>26</height>
+				<texture colordiffuse="text">symbol_lautsprecher.png</texture>
+			</control>
+			<control type="progress" id="29999">
+				<left>60</left>
+				<top>24</top>
+				<width>156</width>
+				<height>8</height>
+				<texturebg border="4" colordiffuse="spur">kapsel8.png</texturebg>
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+				<info>Player.Volume</info>
+			</control>
+		</control>
+	</controls>
+</window>

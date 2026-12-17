@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Controls during playback: info panel plus round glass buttons; OK on the first one pauses. -->
+<window>
+	<defaultcontrol always="true">600</defaultcontrol>
+	<controls>
+		<include>Tafel</include>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="label">
+				<visible>!Integer.IsGreater(Playlist.Length(video),1) + !Control.IsVisible(606)</visible>
+				<left>200</left>
+				<top>484</top>
+				<width>402</width>
+				<height>51</height>
+				<font>klein_fett</font>
+				<align>right</align>
+				<aligny>center</aligny>
+				<textcolor>sekundaer</textcolor>
+				<label>$VAR[KnopfName]</label>
+			</control>
+			<control type="label">
+				<visible>[Integer.IsGreater(Playlist.Length(video),1) + !Control.IsVisible(606)] | [!Integer.IsGreater(Playlist.Length(video),1) + Control.IsVisible(606)]</visible>
+				<left>200</left>
+				<top>484</top>
+				<width>258</width>
+				<height>51</height>
+				<font>klein_fett</font>
+				<align>right</align>
+				<aligny>center</aligny>
+				<textcolor>sekundaer</textcolor>
+				<label>$VAR[KnopfName]</label>
+			</control>
+			<control type="label">
+				<visible>Integer.IsGreater(Playlist.Length(video),1) + Control.IsVisible(606)</visible>
+				<left>200</left>
+				<top>484</top>
+				<width>186</width>
+				<height>51</height>
+				<font>klein_fett</font>
+				<align>right</align>
+				<aligny>center</aligny>
+				<textcolor>sekundaer</textcolor>
+				<label>$VAR[KnopfName]</label>
+			</control>
+			<!-- Michelle 08.11. (Olaf: „kann nicht zur nächsten oder vorherigen Folge“): bei einer Folgen-Liste
+			     ⏮ ▶ ⏭ wie bei Apple; ohne Liste (Film) bleibt alles wie vorher -->
+			<control type="group">
+				<animation effect="slide" end="-72,0" time="0" condition="Integer.IsGreater(Playlist.Length(video),1)">Conditional</animation>
+				<include content="Rundknopf">
+					<param name="id" value="600" /><param name="left" value="629" /><param name="symbol" value="$VAR[SymbolSpielen]" />
+					<param name="links" value="604" /><param name="rechts" value="605" /><param name="aktion" value="PlayerControl(Play)" />
+				</include>
+			</control>
+			<control type="group">
+				<visible>Integer.IsGreater(Playlist.Length(video),1)</visible>
+				<include content="Rundknopf">
+					<param name="id" value="604" /><param name="left" value="485" /><param name="symbol" value="symbol_folge_zurueck.png" />
+					<param name="links" value="606" /><param name="rechts" value="600" /><param name="aktion" value="PlayerControl(Previous)" />
+				</include>
+				<include content="Rundknopf">
+					<param name="id" value="605" /><param name="left" value="629" /><param name="symbol" value="symbol_folge_vor.png" />
+					<param name="links" value="600" /><param name="rechts" value="601" /><param name="aktion" value="PlayerControl(Next)" />
+				</include>
+			</control>
+			<!-- Olaf 24.11.: record what runs now (Pi service), leftmost: left of play, or left of ⏮ when a list
+			     is queued. 600 → 604 → 606; Kodi follows the navigation through a hidden ⏮ -->
+			<control type="group">
+				<visible>$EXP[AufnahmeMoeglichJetzt]</visible>
+				<animation effect="slide" end="-144,0" time="0" condition="Integer.IsGreater(Playlist.Length(video),1)">Conditional</animation>
+				<include content="Rundknopf">
+					<param name="id" value="606" /><param name="left" value="557" /><param name="symbol" value="symbol_aufnahme.png" />
+					<param name="links" value="noop" /><param name="rechts" value="600" /><param name="aktion" value="RunScript(script.limby.helfer,jetztaufnehmen)" />
+				</include>
+			</control>
+			<include content="Rundknopf">
+				<param name="id" value="601" /><param name="left" value="701" /><param name="symbol" value="symbol_lautsprecher.png" />
+				<param name="links" value="605" /><param name="rechts" value="602" /><param name="aktion" value="RunScript(script.limby.helfer,audio)" />
+			</include>
+			<include content="Rundknopf">
+				<param name="id" value="602" /><param name="left" value="773" /><param name="symbol" value="symbol_untertitel.png" />
+				<param name="links" value="601" /><param name="rechts" value="603" /><param name="aktion" value="RunScript(script.limby.helfer,subtitle)" />
+			</include>
+			<include content="Rundknopf">
+				<param name="id" value="603" /><param name="left" value="845" /><param name="symbol" value="symbol_bild.png" />
+				<param name="links" value="602" /><param name="rechts" value="noop" /><param name="aktion" value="RunScript(script.limby.helfer,format)" />
+			</include>
+		</control>
+	</controls>
+</window>

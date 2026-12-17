@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Yes/no, OK and progress questions: tvOS alert in the middle. -->
+<window>
+	<!-- not "always": Kodi focuses the button the script asks for (destructive questions: "Nein") -->
+	<defaultcontrol always="false">9000</defaultcontrol>
+	<controls>
+		<include>Abdunkeln</include>
+		<control type="group">
+			<include>AlarmAuf</include>
+			<include>Alarm</include>
+			<control type="label" id="1">
+				<left>232</left>
+				<top>212</top>
+				<width>496</width>
+				<height>40</height>
+				<font>ueberschrift</font>
+				<align>center</align>
+				<textcolor>text</textcolor>
+				<scroll>false</scroll>
+			</control>
+			<control type="textbox" id="9">
+				<left>232</left>
+				<top>264</top>
+				<width>496</width>
+				<height>150</height>
+				<font>text</font>
+				<align>center</align>
+				<textcolor>sekundaer</textcolor>
+				<autoscroll time="3000" delay="6000" repeat="6000">true</autoscroll>
+			</control>
+			<control type="progress" id="20">
+				<left>264</left>
+				<top>424</top>
+				<width>432</width>
+				<height>8</height>
+				<texturebg border="4" colordiffuse="spur">kapsel8.png</texturebg>
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>216</left>
+				<top>452</top>
+				<width>528</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<align>center</align>
+				<itemgap>16</itemgap>
+				<include content="AlarmKnopf"><param name="id" value="11" /></include>
+				<include content="AlarmKnopf"><param name="id" value="10" /></include>
+				<include content="AlarmKnopf"><param name="id" value="12" /></include>
+			</control>
+		</control>
+	</controls>
+</window>

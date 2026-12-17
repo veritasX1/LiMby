@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tvOS dark palette, same values as the reference app (Ui.kt, Farbe) -->
+<colors>
+	<color name="schwarz">FF000000</color>
+	<color name="zelle">FF1C1C1E</color>
+	<color name="zelle_hell">FF2C2C2E</color>
+	<color name="text">FFFFFFFF</color>
+	<color name="logo_grund">FFE5E5EA</color>
+	<color name="sekundaer">99EBEBF5</color>
+	<color name="tertiaer">4DEBEBF5</color>
+	<color name="fuellung">3D767680</color>
+	<color name="fuellung_fokus">66767680</color>
+	<color name="glas">B32C2C2E</color>
+	<color name="knopf">33FFFFFF</color>
+	<color name="spur">4DFFFFFF</color>
+	<color name="spur_dunkel">80000000</color>
+	<color name="abdunkeln">99000000</color>
+	<color name="blau">FF0A84FF</color>
+	<color name="rot">FFFF453A</color>
+	<color name="unsichtbar">00000000</color>
+</colors>

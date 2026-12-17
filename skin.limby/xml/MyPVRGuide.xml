@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Programme guide: channels down the left, shows as rounded tiles along the time line; OK switches.
+     Menu: Aufnehmen / Serie aufnehmen (helper context items); a red dot marks planned recordings. -->
+<window>
+	<defaultcontrol always="true">10</defaultcontrol>
+	<views>10</views>
+	<controls>
+		<include>Hintergrund</include>
+		<control type="label">
+			<left>64</left>
+			<top>36</top>
+			<width>700</width>
+			<height>40</height>
+			<font>ueberschrift</font>
+			<textcolor>text</textcolor>
+			<scroll>false</scroll>
+			<label>$INFO[Container(10).ListItem.Title]</label>
+		</control>
+		<control type="label">
+			<left>64</left>
+			<top>78</top>
+			<width>700</width>
+			<height>30</height>
+			<font>text</font>
+			<textcolor>sekundaer</textcolor>
+			<scroll>false</scroll>
+			<label>$INFO[Container(10).ListItem.ChannelName]$INFO[Container(10).ListItem.StartTime,  ·  ,]$INFO[Container(10).ListItem.EndTime, – ,]$INFO[Container(10).ListItem.Genre,  ·  ,]</label>
+		</control>
+		<control type="label">
+			<left>696</left>
+			<top>36</top>
+			<width>200</width>
+			<height>40</height>
+			<font>ueberschrift</font>
+			<align>right</align>
+			<textcolor>sekundaer</textcolor>
+			<label>$INFO[System.Time]</label>
+		</control>
+		<control type="epggrid" id="10">
+			<left>48</left>
+			<top>124</top>
+			<width>864</width>
+			<height>584</height>
+			<onup>10</onup>
+			<ondown>10</ondown>
+			<pagecontrol>10</pagecontrol>
+			<scrolltime tween="cubic" easing="inout">200</scrolltime>
+			<timeblocks>18</timeblocks>
+			<rulerunit>6</rulerunit>
+			<viewtype label="Programm">list</viewtype>
+			<progresstexture colordiffuse="1AFFFFFF">weiss.png</progresstexture>
+			<rulerlayout height="40" width="38">
+				<control type="label" id="2">
+					<left>8</left>
+					<width>168</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>klein_fett</font>
+					<textcolor>sekundaer</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</rulerlayout>
+			<channellayout height="72" width="180">
+				<control type="image">
+					<left>8</left>
+					<top>6</top>
+					<width>104</width>
+					<height>60</height>
+					<texture border="13" colordiffuse="logo_grund">ecke13.png</texture>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>88</width>
+					<height>52</height>
+					<aspectratio>keep</aspectratio>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>120</left>
+					<top>6</top>
+					<width>56</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>text_fett</font>
+					<textcolor>sekundaer</textcolor>
+					<label>$INFO[ListItem.ChannelNumberLabel]</label>
+				</control>
+			</channellayout>
+			<focusedchannellayout height="72" width="180">
+				<control type="image">
+					<left>8</left>
+					<top>6</top>
+					<width>104</width>
+					<height>60</height>
+					<texture border="13" colordiffuse="text">ecke13.png</texture>
+				</control>
+				<control type="image">
+					<left>16</left>
+					<top>10</top>
+					<width>88</width>
+					<height>52</height>
+					<aspectratio>keep</aspectratio>
+					<texture background="true">$INFO[ListItem.Icon]</texture>
+				</control>
+				<control type="label">
+					<left>120</left>
+					<top>6</top>
+					<width>56</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>text_fett</font>
+					<textcolor>text</textcolor>
+					<label>$INFO[ListItem.ChannelNumberLabel]</label>
+				</control>
+			</focusedchannellayout>
+			<itemlayout height="72" width="38">
+				<control type="image" id="2">
+					<left>3</left>
+					<top>6</top>
+					<width>32</width>
+					<height>60</height>
+					<texture border="13" colordiffuse="zelle">ecke13.png</texture>
+				</control>
+				<control type="image">
+					<left>9</left>
+					<top>12</top>
+					<width>8</width>
+					<height>8</height>
+					<texture colordiffuse="rot">kapsel8.png</texture>
+					<visible>$EXP[AufnahmeGeplant]</visible>
+				</control>
+				<control type="label" id="1">
+					<left>16</left>
+					<top>6</top>
+					<width>16</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>text_fett</font>
+					<textcolor>text</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout height="72" width="38">
+				<control type="image" id="2">
+					<left>3</left>
+					<top>6</top>
+					<width>32</width>
+					<height>60</height>
+					<texture border="13" colordiffuse="text">ecke13.png</texture>
+				</control>
+				<control type="image">
+					<left>9</left>
+					<top>12</top>
+					<width>8</width>
+					<height>8</height>
+					<texture colordiffuse="rot">kapsel8.png</texture>
+					<visible>$EXP[AufnahmeGeplant]</visible>
+				</control>
+				<control type="label" id="1">
+					<left>16</left>
+					<top>6</top>
+					<width>16</width>
+					<height>60</height>
+					<aligny>center</aligny>
+					<font>text_fett</font>
+					<textcolor>schwarz</textcolor>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+	</controls>
+</window>

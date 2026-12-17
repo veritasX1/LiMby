@@ -1,0 +1,13 @@
+[Unit]
+Description=LiMby Mediathek-Verzeichnis neu bauen (MediathekView-Filmliste)
+RequiresMountsFor=/srv/limby
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/limby-aufnahme/filmliste.py
+# Emby/LiDio haben Vorrang: niedrigste Priorität, eigene Speichergrenze
+Nice=19
+CPUWeight=10
+IOSchedulingClass=idle
+MemoryHigh=350M
+MemoryMax=450M

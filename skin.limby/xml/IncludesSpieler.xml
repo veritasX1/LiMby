@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Player: tvOS-style info panel at the bottom (as the reference app's PlayerActivity), glass buttons above it. -->
+<includes>
+	<include name="Tafel">
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="250" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="slide" start="0,27" end="0,0" time="250" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+			<control type="image">
+				<top>360</top>
+				<width>960</width>
+				<height>360</height>
+				<texture>verlauf_unten.png</texture>
+			</control>
+			<control type="label">
+				<left>64</left>
+				<top>546</top>
+				<width>832</width>
+				<height>36</height>
+				<font>ueberschrift</font>
+				<textcolor>text</textcolor>
+				<scroll>false</scroll>
+				<label>$VAR[SpielerTitel]</label>
+			</control>
+			<!-- track, buffered part, played part -->
+			<control type="image">
+				<left>64</left>
+				<top>594</top>
+				<width>832</width>
+				<height>8</height>
+				<texture border="4" colordiffuse="33FFFFFF">kapsel8.png</texture>
+			</control>
+			<control type="progress">
+				<left>64</left>
+				<top>594</top>
+				<width>832</width>
+				<height>8</height>
+				<texturebg />
+				<midtexture border="4" colordiffuse="spur">kapsel8.png</midtexture>
+				<info>Player.ProgressCache</info>
+				<visible>!VideoPlayer.Content(LiveTV)</visible>
+			</control>
+			<control type="progress">
+				<left>64</left>
+				<top>594</top>
+				<width>832</width>
+				<height>8</height>
+				<texturebg />
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+				<info>Player.Progress</info>
+				<visible>!VideoPlayer.Content(LiveTV)</visible>
+			</control>
+			<control type="progress">
+				<left>64</left>
+				<top>594</top>
+				<width>832</width>
+				<height>8</height>
+				<texturebg />
+				<midtexture border="4" colordiffuse="text">kapsel8.png</midtexture>
+				<info>PVR.EpgEventProgress</info>
+				<visible>VideoPlayer.Content(LiveTV)</visible>
+			</control>
+			<control type="label">
+				<left>64</left>
+				<top>612</top>
+				<width>400</width>
+				<height>28</height>
+				<font>klein_fett</font>
+				<textcolor>sekundaer</textcolor>
+				<label>$VAR[SpielerZeitLinks]</label>
+			</control>
+			<control type="label">
+				<left>496</left>
+				<top>612</top>
+				<width>400</width>
+				<height>28</height>
+				<font>klein_fett</font>
+				<align>right</align>
+				<textcolor>sekundaer</textcolor>
+				<label>$VAR[SpielerZeitRechts]</label>
+			</control>
+		</control>
+	</include>
+
+	<!-- round glass button with a symbol; white with a dark symbol when focused -->
+	<include name="Rundknopf">
+		<param name="id" />
+		<param name="left" />
+		<param name="symbol" />
+		<param name="name" />
+		<param name="links" />
+		<param name="rechts" />
+		<param name="aktion" />
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>484</top>
+				<width>51</width>
+				<height>51</height>
+				<animation effect="zoom" start="100" end="112" center="auto" time="200" tween="cubic" easing="inout" condition="Control.HasFocus($PARAM[id])">Conditional</animation>
+				<control type="button" id="$PARAM[id]">
+					<width>51</width>
+					<height>51</height>
+					<texturefocus border="25" colordiffuse="text">kapsel51.png</texturefocus>
+					<texturenofocus border="25" colordiffuse="knopf">kapsel51.png</texturenofocus>
+					<label />
+					<onleft>$PARAM[links]</onleft>
+					<onright>$PARAM[rechts]</onright>
+					<onup>noop</onup>
+					<ondown>noop</ondown>
+					<onclick>$PARAM[aktion]</onclick>
+				</control>
+				<control type="image">
+					<left>13</left>
+					<top>13</top>
+					<width>25</width>
+					<height>25</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="schwarz">$PARAM[symbol]</texture>
+					<visible>Control.HasFocus($PARAM[id])</visible>
+				</control>
+				<control type="image">
+					<left>13</left>
+					<top>13</top>
+					<width>25</width>
+					<height>25</height>
+					<aspectratio>keep</aspectratio>
+					<texture colordiffuse="text">$PARAM[symbol]</texture>
+					<visible>!Control.HasFocus($PARAM[id])</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<variable name="SpielerTitel">
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.Title, · ,]</value>
+		<value condition="VideoPlayer.Content(episodes)">$INFO[VideoPlayer.TVShowTitle]  ·  S$INFO[VideoPlayer.Season], F$INFO[VideoPlayer.Episode]$INFO[VideoPlayer.Title, · ,]</value>
+		<value>$INFO[VideoPlayer.Title]</value>
+	</variable>
+	<variable name="SpielerZeitLinks">
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.StartTime]</value>
+		<value>$INFO[Player.Time(h:mm:ss)]</value>
+	</variable>
+	<variable name="SpielerZeitRechts">
+		<value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.EndTime,bis ,]</value>
+		<value>$INFO[Player.TimeRemaining(h:mm:ss),−,  ·  ]$INFO[Player.FinishTime,Ende ,]</value>
+	</variable>
+</includes>

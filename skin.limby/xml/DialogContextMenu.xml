@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Context menu: same glass sheet, Kodi fills grouplist 996 with copies of button 1000. -->
+<window>
+	<defaultcontrol always="true">996</defaultcontrol>
+	<controls>
+		<include>Abdunkeln</include>
+		<control type="group">
+			<include>BlattAuf</include>
+			<include>Blatt</include>
+			<include content="BlattTitel"><param name="id" value="10" /><param name="label" value="$INFO[Window(Home).Property(limby.k.titel)]" /></include>
+			<control type="image" id="999">
+				<visible>false</visible>
+				<texture />
+			</control>
+			<control type="grouplist" id="996">
+				<left>512</left>
+				<top>108</top>
+				<width>408</width>
+				<height>560</height>
+				<itemgap>6</itemgap>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<!-- LiMby's own entries on top (Olaf 01.11.: "bei der Auswahl"); Kodi adds its buttons after them.
+				     ListItem.* is empty inside this dialog: the helper service keeps the focused item in limby.k.* -->
+				<control type="button" id="1101">
+					<include>KontextKnopf</include>
+					<label>$VAR[KontextProgramm]</label>
+					<onclick>Dialog.Close(contextmenu,true)</onclick>
+					<onclick>RunScript(script.limby.helfer,zuprogramm,$INFO[Window(Home).Property(limby.k.typ)],$INFO[Window(Home).Property(limby.k.id)])</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(limby.k.id))</visible>
+				</control>
+				<control type="button" id="1102">
+					<include>KontextKnopf</include>
+					<label>Zu Playlist …</label>
+					<onclick>Dialog.Close(contextmenu,true)</onclick>
+					<onclick>RunScript(script.limby.helfer,playlist,$INFO[Window(Home).Property(limby.k.typ)],$INFO[Window(Home).Property(limby.k.id)])</onclick>
+					<visible>!String.IsEmpty(Window(Home).Property(limby.k.id))</visible>
+				</control>
+			</control>
+			<control type="button" id="1000">
+				<include>KontextKnopf</include>
+			</control>
+		</control>
+	</controls>
+</window>

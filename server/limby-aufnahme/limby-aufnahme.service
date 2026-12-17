@@ -1,0 +1,18 @@
+[Unit]
+Description=LiMby-Aufnahmedienst (TV-Aufnahmen für Emby)
+After=network-online.target
+RequiresMountsFor=/srv/limby
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/limby-aufnahme/aufnahme.py
+Restart=always
+RestartSec=10
+# Emby/LiDio haben Vorrang: wenig CPU-Gewicht, Speichergrenze
+Nice=10
+CPUWeight=20
+MemoryHigh=200M
+MemoryMax=300M
+KillSignal=SIGINT
+
+[Install]
+WantedBy=default.target

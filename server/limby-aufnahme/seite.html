@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiMby-Archiv</title>
+<style>
+:root{--grund:#f2f2f7;--karte:#fff;--text:#000;--zweit:#3c3c4399;--trenn:#3c3c434a;--blau:#007aff;--rot:#ff3b30;--gruen:#34c759;--orange:#ff9500;--feld:#7676801f}
+@media (prefers-color-scheme:dark){:root{--grund:#000;--karte:#1c1c1e;--text:#fff;--zweit:#ebebf599;--trenn:#54545899;--blau:#0a84ff;--rot:#ff453a;--gruen:#30d158;--orange:#ff9f0a;--feld:#7676803d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.35 -apple-system,"SF Pro Text",system-ui,"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:34px;font-weight:700;letter-spacing:.01em;margin:8px 4px 4px}
+.unter{color:var(--zweit);font-size:15px;margin:0 4px 18px}
+.segment{display:flex;background:var(--feld);border-radius:9px;padding:2px;margin-bottom:22px}
+.segment button{flex:1;border:0;background:none;color:var(--text);font:inherit;font-size:13px;font-weight:500;padding:6px 0;border-radius:7px;cursor:pointer}
+.segment button.an{background:var(--karte);box-shadow:0 3px 8px #0000001f,0 3px 1px #0000000a;font-weight:600}
+h2{font-size:13px;font-weight:400;text-transform:uppercase;color:var(--zweit);margin:22px 16px 7px;letter-spacing:.02em}
+.gruppe{background:var(--karte);border-radius:10px;overflow:hidden}
+.zeile{display:flex;gap:12px;align-items:center;padding:11px 16px;position:relative}
+.zeile+.zeile::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--trenn)}
+.zeile img{width:44px;height:44px;object-fit:contain;border-radius:8px;flex:none;background:var(--feld)}
+.mitte{flex:1;min-width:0}
+.titel{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info{color:var(--zweit);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.text{color:var(--zweit);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.knopf{border:0;border-radius:980px;font:inherit;font-size:15px;font-weight:600;padding:6px 14px;cursor:pointer;background:var(--feld);color:var(--blau);white-space:nowrap}
+.knopf.rot{color:var(--rot)}
+.knopf.voll{background:var(--blau);color:#fff}
+.knopf:disabled{opacity:.4;cursor:default}
+.punkt{width:9px;height:9px;border-radius:50%;background:var(--rot);flex:none;animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+.leer{color:var(--zweit);padding:14px 16px;font-size:15px}
+.suche{display:flex;gap:8px;margin-bottom:6px}
+.suche input,.suche select{flex:1;border:0;border-radius:10px;background:var(--feld);color:var(--text);font:inherit;padding:8px 12px;min-width:0}
+.suche select{flex:0 1 220px}
+.meldung{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--karte);color:var(--text);padding:12px 20px;border-radius:14px;box-shadow:0 8px 30px #00000033;opacity:0;transition:.3s cubic-bezier(.2,.8,.2,1);font-size:15px;pointer-events:none;max-width:90vw}
+.meldung.zeigen{opacity:1;transform:translateX(-50%) translateY(0)}
+.aktion{display:flex;gap:6px;flex:none}
+.platz{font-size:13px;color:var(--zweit);margin:6px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips button{border:0;border-radius:980px;background:var(--feld);color:var(--text);font:inherit;font-size:15px;padding:6px 14px;white-space:nowrap;cursor:pointer}
+.chips button.an{background:var(--text);color:var(--grund)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px 14px}
+.buch{display:flex;flex-direction:column;gap:6px;min-width:0}
+.buch .bild{aspect-ratio:1;border-radius:10px;background:var(--feld) center/cover no-repeat;box-shadow:0 2px 10px #0000001f;position:relative}
+.buch .marke{position:absolute;right:6px;bottom:6px;background:#000000a6;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:980px;backdrop-filter:blur(10px)}
+.buch .t{font-weight:600;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buch .a{color:var(--zweit);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buch .knopf{align-self:flex-start;font-size:13px;padding:5px 12px}
+.buch .knopf.da{color:var(--gruen);background:none;padding-left:0;cursor:default}
+.ablage{border:2px dashed var(--trenn);border-radius:12px;padding:18px;text-align:center;color:var(--zweit);font-size:15px;cursor:pointer;transition:.2s}
+.ablage.ueber{border-color:var(--blau);color:var(--blau);background:var(--feld)}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.felder input{border:0;border-radius:10px;background:var(--feld);color:var(--text);font:inherit;padding:8px 12px;min-width:0}
+.mehr{display:block;margin:22px auto 0}
+details.hoch{margin-top:26px}
+details.hoch summary{cursor:pointer;color:var(--blau);font-weight:600;list-style:none;margin:0 4px 10px}
+@media (max-width:520px){.raster{grid-template-columns:repeat(2,1fr)}.felder{grid-template-columns:1fr}}
+.blatt{position:fixed;inset:0;background:#0006;display:flex;align-items:flex-end;justify-content:center;z-index:9;opacity:0;transition:opacity .25s}
+.blatt.offen{opacity:1}
+.blatt .inhalt{background:var(--grund);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:20px 16px 40px;transform:translateY(40px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.blatt.offen .inhalt{transform:none}
+.kopfzeile{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.kopfzeile .bild{width:120px;height:120px;border-radius:12px;background:var(--feld) center/cover;flex:none;box-shadow:0 2px 10px #0000001f}
+.kopfzeile h3{margin:0 0 4px;font-size:22px}
+.kopfzeile .knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.zu{float:right;border:0;background:var(--feld);color:var(--zweit);width:30px;height:30px;border-radius:50%;font-size:17px;cursor:pointer}
+.segment{overflow-x:auto;scrollbar-width:none}
+.segment button{flex:1 0 auto;padding:6px 12px}
+details.fertigliste{margin:10px 0 4px}
+details.fertigliste summary{cursor:pointer;color:var(--zweit);font-size:15px;list-style:none;padding:6px 4px}
+details.fertigliste summary::before{content:"✓ ";color:var(--gruen)}
+details.fertigliste[open] summary{margin-bottom:6px}
+.spieler{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(740px,calc(100% - 24px));background:color-mix(in srgb,var(--karte) 82%,transparent);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);border-radius:18px;box-shadow:0 10px 40px #00000040;padding:10px 14px;display:grid;grid-template-columns:48px 1fr auto;gap:4px 12px;align-items:center;z-index:8}
+.spieler img{width:48px;height:48px;border-radius:8px;object-fit:cover;grid-row:span 2}
+.spieler .st{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spieler .sa{color:var(--zweit);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spieler .sk{display:flex;gap:4px;align-items:center;grid-row:span 2}
+.spieler .sk button{border:0;background:none;color:var(--text);font-size:15px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.spieler .sk button:hover{background:var(--feld)}
+.spieler .sk .gross{font-size:22px;width:44px;height:44px}
+.spieler .zeit{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--zweit);font-variant-numeric:tabular-nums}
+.spieler input[type=range]{flex:1;accent-color:var(--text);height:4px}
+.spieler .tempo{font-size:12px!important;font-weight:600;width:auto!important;padding:0 8px}
+.knopf.spielen{background:var(--feld);color:var(--text);width:34px;height:34px;padding:0;font-size:13px}
+body.mit-spieler main{padding-bottom:120px}
+.mtz{cursor:pointer}
+.mtz:hover{background:var(--feld)}
+.mtz .vorschau{width:112px;height:63px;border-radius:8px;flex:none;background:var(--feld) center/cover no-repeat}
+.mtz .vorschau.ohne{background-image:linear-gradient(135deg,var(--feld),transparent)}
+.mtz .text{-webkit-line-clamp:3}
+.mm{display:inline-block;font-size:10px;font-weight:600;border:1px solid var(--zweit);border-radius:4px;padding:0 3px;margin-left:2px;vertical-align:1px}
+.mk{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;color:var(--blau);padding:0;border-radius:50%;flex:none}
+.mk.los{cursor:pointer}.mk.los:hover{background:var(--feld)}
+.mk:disabled{opacity:.4}
+.mk.da{color:var(--gruen)}
+span.mk:not(.da){color:var(--zweit)}
+.mk .ziel{position:absolute;right:1px;bottom:3px;background:var(--karte);border-radius:5px;padding:1px;display:flex;color:var(--text)}
+.mk .drehen{position:absolute;inset:7px;border:2px solid transparent;border-top-color:var(--blau);border-radius:50%;animation:drehen 1s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.legende{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.legende svg{vertical-align:-3px}
+.grossbild{aspect-ratio:16/9;border-radius:12px;background:var(--feld) center/cover no-repeat;margin:34px 0 14px;box-shadow:0 4px 20px #0000002a}
+video.grossbild{width:100%;height:auto;background:#000;display:block}
+.grossbild.ohne{aspect-ratio:auto;height:0;margin:30px 0 0;box-shadow:none}
+.mt-t{font-size:22px;margin:0 0 4px}
+.volltext{font-size:15px;line-height:1.45;white-space:pre-line;margin:12px 0 16px}
+.zielwahl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.zielwahl button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;border-radius:12px;background:var(--karte);color:var(--zweit);font:inherit;font-size:13px;padding:10px;cursor:pointer}
+.zielwahl button.an{border-color:var(--blau);color:var(--blau)}
+.zielwahl button:disabled{cursor:default}
+.ladezeile{display:flex;justify-content:center;margin-bottom:8px;font-weight:600}
+.ladezeile span{display:inline-flex;gap:6px;align-items:center;color:var(--zweit)}.ladezeile .da{color:var(--gruen)}
+.grossknopf{display:inline-flex;gap:8px;align-items:center;font-size:17px;padding:12px 26px}
+.blatt h2 .mk{width:36px;height:36px;vertical-align:middle;margin-left:4px}
+.mtz .titel{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+@media (max-width:520px){.mtz{padding:10px 8px 10px 12px;gap:10px;align-items:flex-start}.mtz .vorschau{width:84px;height:47px;margin-top:3px}.mtz .aktion{flex-direction:row;align-self:center}
+  .mtz .info{white-space:normal;font-size:13px}#mediathek .suche select{flex:0 0 104px}.mtz .text{-webkit-line-clamp:2}}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:4px 0 18px}
+.kachel{border:0;padding:0;background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.kachel .kb{aspect-ratio:16/9;border-radius:12px;background:#fff center/cover no-repeat;box-shadow:0 2px 10px #0000001f;transition:transform .18s}
+.kachel:hover .kb,.kachel:focus-visible .kb{transform:scale(1.04)}
+.kachel .kt{font-size:14px;font-weight:600;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 2px}
+.kachel .ku{font-size:12px;color:var(--zweit);padding:0 2px;margin-top:-4px}
+.sendungen .kb{background-color:var(--feld)}
+.mkopf{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+.mkopf .zurueck{border:0;background:none;color:var(--blau);font:inherit;font-size:17px;cursor:pointer;padding:4px 0}
+.mkopf img{height:46px;border-radius:8px;background:#fff;box-shadow:0 1px 6px #0000001a}
+.kachel{position:relative}.kacheln.ordnen .kachel{cursor:grab}.kacheln.ordnen .kachel.zieht{opacity:.35}
+.kacheln .schieb{display:none;position:absolute;top:6px;gap:4px}.kacheln.ordnen .schieb{display:flex}
+.schieb.l{left:6px}.schieb.r{right:6px}
+.schieb b{width:30px;height:30px;border-radius:50%;border:0;background:#000000a0;color:#fff;font-size:16px;cursor:pointer;display:grid;place-items:center}
+.ordnenknopf{border:0;background:none;color:var(--blau);font:inherit;font-size:17px;cursor:pointer}
+.zielwahl.drei{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:520px){.kacheln{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}}
+[hidden]{display:none!important}
+@media (max-width:520px){.aktion{flex-direction:column}.zeile img{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="kopf">TV-Aufnahmen</h1>
+  <p class="unter" id="speicher">&nbsp;</p>
+  <div class="segment" role="tablist">
+    <button class="an" data-teil="aufnahmen" role="tab">Aufnahmen</button>
+    <button data-teil="mediathek" role="tab">Mediathek</button>
+    <button data-teil="programm" role="tab">TV-Programm</button>
+    <button data-teil="serien" role="tab">Serien</button>
+    <button data-teil="radio" role="tab">Radiosendungen</button>
+    <button data-teil="liveradio" role="tab">Live-Radio</button>
+    <button data-teil="podcasts" role="tab">Podcasts</button>
+    <button data-teil="hoerbuecher" role="tab">Hörbücher</button>
+  </div>
+
+  <section id="aufnahmen">
+    <h2>Läuft gerade</h2><div class="gruppe" id="l-laeuft"></div>
+    <h2>Geplant</h2><div class="gruppe" id="l-geplant"></div>
+    <h2>Fertig – in Emby unter „TV Aufnahmen“</h2><div class="gruppe" id="l-fertig"></div>
+  </section>
+
+  <section id="mediathek" hidden>
+    <div class="suche">
+      <input id="mq" type="search" placeholder="Film, Serie oder Sendung – z. B. Tatort, Babylon Berlin" autocomplete="off">
+      <select id="msender"><option value="">Alle Sender</option></select>
+    </div>
+    <div class="chips" id="mchips">
+      <button data-f="lang">Nur ab 55 Minuten</button>
+      <button data-f="alle">Auch Hörfassung, Gebärdensprache, Originalton</button>
+    </div>
+    <p class="platz" id="mstand">&nbsp;</p>
+    <div id="mstoebern">
+      <div class="mkopf" id="mkopf" hidden></div>
+      <div class="chips" id="mrubriken" hidden></div>
+      <div class="kacheln" id="mkacheln"></div>
+    </div>
+    <div id="mt-laeuft-box" hidden><h2>Übertragungen</h2><div class="gruppe" id="mt-laeuft"></div></div>
+    <details class="fertigliste" id="mt-fertig" hidden><summary></summary><div class="gruppe"></div></details>
+    <div id="mabos-box" hidden><h2>Abonniert</h2><div class="gruppe" id="mabos"></div></div>
+    <h2 id="mzahl">Neueste Spielfilme</h2>
+    <div class="gruppe" id="mliste"><div class="leer">Lade …</div></div>
+    <button class="knopf mehr" id="mmehr" hidden>Mehr anzeigen</button>
+  </section>
+
+  <section id="programm" hidden>
+    <div class="suche">
+      <input id="q" type="search" placeholder="Sendung suchen" autocomplete="off">
+      <select id="kanal"><option value="">Alle Sender</option></select>
+    </div>
+    <p class="platz">Programm der nächsten 7 Tage. Aufnahmen beginnen 2 Minuten früher und enden 5 Minuten später.</p>
+    <div class="gruppe" id="l-programm"><div class="leer">Suchbegriff eingeben oder Sender wählen.</div></div>
+  </section>
+
+  <section id="radio" hidden>
+    <div class="suche"><input id="rq" type="search" placeholder="Sendung, Sender, Thema suchen" autocomplete="off"></div>
+    <div class="chips" id="rkats"></div>
+    <p class="platz" id="rstand">&nbsp;</p>
+    <div id="rabos-box" hidden><h2>Abonniert</h2><div class="gruppe" id="rabos"></div></div>
+    <div class="uebertragungen" hidden><h2>Übertragungen</h2><div class="gruppe"></div></div><details class="fertigliste" hidden><summary></summary><div class="gruppe"></div></details>
+    <h2 id="rzahl">Sendungen</h2>
+    <div class="raster" id="rraster"></div>
+    <button class="knopf mehr" id="rmehr" hidden>Mehr anzeigen</button>
+  </section>
+
+  <section id="podcasts" hidden>
+    <div class="suche"><input id="pq" type="search" placeholder="Podcast suchen – z. B. Mordlust, Unscripted, Gemischtes Hack" autocomplete="off"></div>
+    <div class="chips" id="pkats"></div>
+    <p class="platz" id="pstand">&nbsp;</p>
+    <div id="pabos-box" hidden><h2>Abonniert</h2><div class="gruppe" id="pabos"></div></div>
+    <div class="uebertragungen" hidden><h2>Übertragungen</h2><div class="gruppe"></div></div><details class="fertigliste" hidden><summary></summary><div class="gruppe"></div></details>
+    <h2 id="pzahl">Sendungen</h2>
+    <div class="raster" id="praster"></div>
+    <button class="knopf mehr" id="pmehr" hidden>Mehr anzeigen</button>
+  </section>
+
+  <section id="hoerbuecher" hidden>
+    <div class="suche"><input id="hq" type="search" placeholder="Titel, Autor, Sender suchen" autocomplete="off"></div>
+    <div class="chips" id="kats"></div>
+    <p class="platz" id="hstand">&nbsp;</p>
+    <div class="uebertragungen" hidden><h2>Übertragungen</h2><div class="gruppe"></div></div><details class="fertigliste" hidden><summary></summary><div class="gruppe"></div></details>
+    <h2 id="hzahl">Katalog</h2>
+    <div class="raster" id="hraster"></div>
+    <button class="knopf mehr" id="hmehr" hidden>Mehr anzeigen</button>
+    <details class="hoch">
+      <summary>Eigene Hörbücher hochladen (Dateien oder ganze Ordner)</summary>
+      <div class="gruppe" style="padding:14px 16px">
+        <div class="felder">
+          <input id="u-titel" placeholder="Titel (optional, nur bei einem Buch)" autocomplete="off"><input id="u-autor" placeholder="Autor (optional)" autocomplete="off">
+          <input id="u-sprecher" placeholder="Sprecher (optional)" autocomplete="off"><input id="u-jahr" placeholder="Jahr (optional)" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="ablage" id="ablage">Ordner oder Dateien hierher ziehen<br><small>Ein Ordner mit nummerierten Teilen wird ein Hörbuch, einzelne Dateien je eines. Vorhandene Angaben (Titel, Autor, Beschreibung, Cover) bleiben erhalten, Fehlendes kommt aus ARD Sounds.</small></div>
+        <p style="text-align:center;margin:8px 0 0"><button class="knopf" id="u-ordner" type="button">Ordner wählen</button> <button class="knopf" id="u-wahl" type="button">Dateien wählen</button></p>
+        <input type="file" id="u-dateien" multiple accept="audio/*,image/*,.m4b" hidden>
+        <input type="file" id="u-ordnerwahl" webkitdirectory multiple hidden>
+        <p class="platz" id="u-info"></p>
+        <button class="knopf voll" id="u-los" disabled>In Emby übernehmen</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="liveradio" hidden>
+    <h2>Geplante Radioaufnahmen</h2>
+    <div class="gruppe" id="l-liveplaene"></div>
+    <p class="platz">Angelegt in LiDio (Radio → Sender → Aufnahme planen). Abgelegt wird unter „Podcasts“ je Sendung.</p>
+    <h2>Zuletzt</h2>
+    <div class="gruppe" id="l-livelaeufe"></div>
+  </section>
+
+  <section id="serien" hidden>
+    <h2>Serienaufnahmen</h2>
+    <div class="gruppe" id="l-serien"></div>
+    <p class="platz">Jede neue Folge mit diesem Titel auf diesem Sender wird automatisch aufgenommen.</p>
+  </section>
+</main>
+<div class="meldung" id="meldung"></div>
+<div class="spieler" id="spieler" hidden>
+  <img id="sp-bild" alt="">
+  <div style="min-width:0"><div class="st" id="sp-titel"></div><div class="sa" id="sp-sub"></div></div>
+  <div class="sk"><button onclick="spSpringen(-15)" aria-label="15 Sekunden zurück">↺15</button><button class="gross" id="sp-knopf" onclick="spUmschalten()" aria-label="Abspielen">▶</button><button onclick="spSpringen(30)" aria-label="30 Sekunden vor">30↻</button><button class="tempo" id="sp-tempo" onclick="spTempo()">1×</button><button onclick="spZu()" aria-label="Schließen">✕</button></div>
+  <div class="zeit"><span id="sp-jetzt">0:00</span><input type="range" id="sp-lage" min="0" max="1000" value="0" aria-label="Position"><span id="sp-rest">0:00</span></div>
+  <audio id="sp-audio" preload="metadata"></audio>
+</div>
+<div class="blatt" id="blatt" hidden><div class="inhalt" id="blatt-inhalt"></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const uhr = t => new Date(t * 1000).toLocaleString("de-DE", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+const zeit = t => new Date(t * 1000).toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+async function api(pfad, art = "GET", daten) {
+  const r = await fetch(pfad, {method: art, headers: {"Content-Type": "application/json"}, body: daten ? JSON.stringify(daten) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.fehler || r.status);
+  return j;
+}
+function melden(text) { const m = $("#meldung"); m.textContent = text; m.classList.add("zeigen"); clearTimeout(m.t); m.t = setTimeout(() => m.classList.remove("zeigen"), 2600); }
+function zeile({bild, titel, info, text, knoepfe = "", punkt}) {
+  return `<div class="zeile">${punkt ? '<span class="punkt" aria-label="nimmt auf"></span>' : ""}${bild ? `<img src="${esc(bild)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ""}
+    <div class="mitte"><div class="titel">${esc(titel)}</div><div class="info">${esc(info)}</div>${text ? `<div class="text">${esc(text)}</div>` : ""}</div>
+    <div class="aktion">${knoepfe}</div></div>`;
+}
+const leer = t => `<div class="leer">${t}</div>`;
+
+document.querySelectorAll(".segment button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".segment button").forEach(x => x.classList.toggle("an", x === b));
+  document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== b.dataset.teil);
+  if (b.dataset.teil === "serien") serien();
+  if (b.dataset.teil === "liveradio") liveradio();
+  if (b.dataset.teil === "mediathek" && !MT.geladen) { MT.geladen = true; msuchen(); mauftraege(); mabos(); }
+  $("#kopf").textContent = {hoerbuecher: "Hörbücher", radio: "Radiosendungen", liveradio: "Live-Radio", podcasts: "Podcasts", mediathek: "Mediathek"}[b.dataset.teil] || "TV-Aufnahmen";
+  const R = REITER[b.dataset.teil];
+  if (R && !R.geladen) { R.geladen = true; rsuchen(b.dataset.teil); rabos(); hauftraege(); }
+  if (b.dataset.teil === "hoerbuecher" && !hgeladen) { hgeladen = true; hsuchen(); hauftraege(); }
+});
+
+async function aufnahmen() {
+  try {
+    const [liste, st] = await Promise.all([api("/aufnahmen"), api("/status")]);
+    const tv = !["radio", "podcasts", "hoerbuecher", "mediathek"].includes(location.hash.slice(1));
+    $("#speicher").textContent = location.hash === "#mediathek" ? `${st.mt_frei_gb.toLocaleString("de-DE")} GB frei für Filme und Serien · etwa ${Math.floor(st.mt_frei_gb / 2.5).toLocaleString("de-DE")} Spielfilme in HD`
+      : tv ? `${st.frei_gb.toLocaleString("de-DE")} GB frei (Platz für etwa ${st.stunden_frei.toLocaleString("de-DE")} Stunden TV) · bis zu ${st.max_parallel} Aufnahmen gleichzeitig`
+                                    : `${st.frei_gb.toLocaleString("de-DE")} GB frei auf dem Server`;
+    const l = liste.filter(a => a.status === "läuft"), g = liste.filter(a => a.status === "geplant");
+    const f = liste.filter(a => !["läuft", "geplant"].includes(a.status)).reverse();
+    $("#l-laeuft").innerHTML = l.map(a => zeile({punkt: 1, titel: a.titel, info: `${a.sender || ""} · bis ${zeit(a.ende)}`,
+      knoepfe: `<button class="knopf rot" onclick="stopp('${a.id}')">Stoppen</button>`})).join("") || leer("Keine laufende Aufnahme.");
+    $("#l-geplant").innerHTML = g.map(a => zeile({bild: a.bild, titel: a.titel, info: `${a.sender || ""} · ${uhr(a.start)}–${zeit(a.ende)}${a.regel ? " · Serie" : ""}${a.hinweis ? " · ⚠︎ " + a.hinweis : ""}`,
+      knoepfe: `<button class="knopf rot" onclick="streichen('${a.id}')">Streichen</button>`})).join("") || leer("Nichts geplant.");
+    const name = {fertig: "Fertig", fehlgeschlagen: "Fehlgeschlagen", verpasst: "Verpasst", "kein Platz": "Kein Platz", gestrichen: "Gestrichen", verworfen: "Verworfen", gestoppt: "Wird abgeschlossen"};
+    $("#l-fertig").innerHTML = f.slice(0, 60).map(a => zeile({bild: a.bild, titel: a.titel,
+      info: `${name[a.status] || a.status} · ${a.sender || ""} · ${uhr(a.start)}${a.groesse_mb ? " · " + (a.groesse_mb < 1000 ? a.groesse_mb + " MB" : (a.groesse_mb / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " GB") : ""}`})).join("") || leer("Noch keine Aufnahmen.");
+  } catch (e) { $("#speicher").textContent = "Aufnahmedienst nicht erreichbar"; }
+}
+async function stopp(id) { await api(`/aufnahmen/${id}/stopp`, "POST", {}); melden("Aufnahme gestoppt – sie erscheint gleich in Emby."); aufnahmen(); }
+async function streichen(id) { await api(`/aufnahmen/${id}`, "DELETE"); melden("Aufnahme gestrichen."); aufnahmen(); }
+
+let treffer = [];
+async function suchen() {
+  const q = $("#q").value.trim(), kanal = $("#kanal").value;
+  if (!q && !kanal) { $("#l-programm").innerHTML = leer("Suchbegriff eingeben oder Sender wählen."); return; }
+  $("#l-programm").innerHTML = leer("Suche im Programm …");
+  try {
+    treffer = await api(`/epg?q=${encodeURIComponent(q)}&kanal=${encodeURIComponent(kanal)}`);
+    const jetzt = Date.now() / 1000;
+    $("#l-programm").innerHTML = treffer.map((e, i) => zeile({bild: e.bild || e.logo, titel: e.titel + (e.untertitel ? " – " + e.untertitel : ""),
+      info: `${e.sender} · ${uhr(e.start)}–${zeit(e.ende)}${e.genre.length ? " · " + e.genre.join(", ") : ""}`, text: e.beschreibung,
+      knoepfe: `<button class="knopf voll" onclick="aufnehmen(${i}, this)">${e.start <= jetzt ? "Jetzt aufnehmen" : "Aufnehmen"}</button>
+                <button class="knopf" onclick="serie(${i}, this)">Serie</button>`})).join("") || leer("Nichts gefunden.");
+  } catch (e) { $("#l-programm").innerHTML = leer("Programm nicht erreichbar: " + esc(e.message)); }
+}
+async function aufnehmen(i, b) {
+  const e = treffer[i];
+  try {
+    await api("/aufnahmen", "POST", {url: e.url, sender: e.sender, tvg_id: e.tvg_id, titel: e.titel, untertitel: e.untertitel,
+      start: e.start, ende: e.ende, bild: e.bild});
+    b.disabled = true; b.textContent = "Geplant"; melden(`„${e.titel}“ wird aufgenommen.`); aufnahmen();
+  } catch (x) { melden("Nicht möglich: " + x.message); }
+}
+async function serie(i, b) {
+  const e = treffer[i];
+  try {
+    await api("/regeln", "POST", {titel: e.titel, tvg_id: e.tvg_id, url: e.url, sender: e.sender});
+    b.disabled = true; b.textContent = "Serie ✓"; melden(`Alle Folgen von „${e.titel}“ auf ${e.sender} werden aufgenommen.`);
+    setTimeout(aufnahmen, 4000);
+  } catch (x) { melden("Nicht möglich: " + x.message); }
+}
+async function serien() {
+  const r = await api("/regeln");
+  $("#l-serien").innerHTML = r.map(x => zeile({titel: x.titel, info: x.sender || x.tvg_id,
+    knoepfe: `<button class="knopf rot" onclick="regelWeg('${x.id}')">Beenden</button>`})).join("") || leer("Keine Serienaufnahmen.");
+}
+async function regelWeg(id) { await api(`/regeln/${id}`, "DELETE"); melden("Serienaufnahme beendet, geplante Folgen gestrichen."); serien(); aufnahmen(); }
+
+// ---------------- Live-Radio (Karte 37c2cccc, Claude 10.12.): Pläne aus LiDio sehen, pausieren, löschen
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+function rhythmus(p) {
+  if (!p.tage || !p.tage.length) return "einmalig am " + new Date(p.datum).toLocaleDateString("de-DE");
+  const t = p.tage.join() === "0,1,2,3,4,5,6" ? "täglich" : p.tage.join() === "0,1,2,3,4" ? "werktags" : p.tage.map(i => TAGE[i]).join(", ");
+  const bis = p.bis && p.bis.art === "datum" ? ` bis ${new Date(p.bis.wert).toLocaleDateString("de-DE")}` : p.bis && p.bis.art === "anzahl" ? ` (${p.erledigt || 0} von ${p.bis.wert})` : "";
+  return t + bis;
+}
+async function liveradio() {
+  const r = await api("/live/plaene");
+  $("#l-liveplaene").innerHTML = r.plaene.map(p => zeile({bild: p.logo, titel: p.sendung + (p.pausiert ? " (pausiert)" : ""),
+    info: `${p.sender} · ${p.start} Uhr, ${p.dauer} Min. · ${rhythmus(p)}` + (p.behalten ? ` · behält ${p.behalten}` : ""),
+    text: p.naechster ? "Nächste: " + uhr(p.naechster) : "nichts mehr geplant",
+    knoepfe: `<button class="knopf" onclick="livePause('${p.id}', ${!p.pausiert})">${p.pausiert ? "Fortsetzen" : "Pausieren"}</button>
+              <button class="knopf rot" onclick="liveWeg('${p.id}')">Löschen</button>`})).join("") || leer("Keine geplanten Radioaufnahmen.");
+  $("#l-livelaeufe").innerHTML = r.laeufe.slice(0, 20).map(l => zeile({bild: l.logo, titel: l.sendung, punkt: l.status === "läuft",
+    info: `${l.sender} · ${uhr(l.beginn)} · ${l.status}${l.mb ? " · " + l.mb + " MB" : ""}${l.titel && l.titel.length ? " · " + l.titel.length + " Titel" : ""}`,
+    text: l.fehler && l.status !== "fertig" ? l.fehler : "",
+    knoepfe: l.status === "läuft" ? `<button class="knopf rot" onclick="liveStopp('${l.id}')">Beenden</button>` : ""})).join("") || leer("Noch nichts aufgenommen.");
+}
+async function livePause(id, an) { await api(`/live/plaene/${id}`, "PUT", {pausiert: an}); melden(an ? "Plan pausiert." : "Plan fortgesetzt."); liveradio(); }
+async function liveWeg(id) { if (!confirm("Plan löschen? Bereits Aufgenommenes bleibt.")) return; await api(`/live/plaene/${id}`, "DELETE"); melden("Plan gelöscht."); liveradio(); }
+async function liveStopp(id) { await api(`/live/laeufe/${id}/stopp`, "POST", {}); melden("Aufnahme wird beendet und abgelegt."); setTimeout(liveradio, 1500); }
+
+let warte; $("#q").addEventListener("input", () => { clearTimeout(warte); warte = setTimeout(suchen, 450); });
+$("#kanal").onchange = suchen;
+api("/sender").then(s => { $("#kanal").innerHTML += s.map(x => `<option value="${esc(x.tvg_id)}">${esc(x.sender)}</option>`).join(""); }).catch(() => {});
+// ---------------- Hörbücher
+let hgeladen = false, hkat = "", hseite = 0, hwarte;
+const dauer = s => s >= 3600 ? `${Math.floor(s / 3600)} Std. ${Math.round(s % 3600 / 60)} Min.` : s ? `${Math.round(s / 60)} Min.` : "";
+const datum = d => d ? new Date(d).toLocaleDateString("de-DE", {day: "numeric", month: "short", year: "numeric"}) : "";
+function buch(w) {
+  const k = w.status === "da" ? `<button class="knopf da" disabled>✓ In Emby</button>`
+    : w.status ? `<button class="knopf" disabled>${w.status === "läuft" ? "Wird übertragen …" : "Wartet …"}</button>`
+    : `<button class="knopf voll" onclick="hholen('${esc(w.id)}', this)">Auf den Server</button>`;
+  const teile = w.teile > 1 ? `${w.teile} Teile` : "";
+  const unter = [w.autor, w.anbieter].filter(Boolean).join(" · ");
+  const info = [teile, dauer(w.dauer), w.verfuegbar_bis ? "bis " + datum(w.verfuegbar_bis) : ""].filter(Boolean).join(" · ");
+  return `<div class="buch" title="${esc(w.beschreibung)}"><div class="bild" style="background-image:url('${esc(w.cover)}')">${w.kategorie ? `<span class="marke">${esc(w.kategorie)}</span>` : ""}</div>
+    <div class="t">${esc(w.titel)}</div><div class="a">${esc(unter)}</div>${info ? `<div class="a">${esc(info)}</div>` : ""}${k}</div>`;
+}
+async function hsuchen(weiter) {
+  if (!weiter) hseite = 0;
+  const j = await api(`/hb/katalog?q=${encodeURIComponent($("#hq").value)}&kat=${encodeURIComponent(hkat)}&seite=${hseite}`);
+  const kats = Object.entries(j.kategorien);
+  $("#kats").innerHTML = [["", kats.reduce((a, [, n]) => a + n, 0)], ...kats].map(([k, n]) => `<button class="${k === hkat ? "an" : ""}" data-k="${esc(k)}">${esc(k || "Alle")} <span style="opacity:.55">${n.toLocaleString("de-DE")}</span></button>`).join("");
+  $("#kats").querySelectorAll("button").forEach(b => b.onclick = () => { hkat = b.dataset.k; hsuchen(); });
+  $("#hstand").textContent = j.baut ? "Katalog wird gerade aufgebaut … (dauert einige Minuten)" : j.stand ? `ARD Sounds (alle ARD-Sender, Deutschlandfunk) und archive.org (gemeinfrei/frei lizenziert) · Stand ${new Date(j.stand * 1000).toLocaleString("de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}` : "Katalog wird aufgebaut …";
+  $("#hzahl").textContent = `${j.treffer.toLocaleString("de-DE")} ${j.treffer === 1 ? "Titel" : "Titel"}`;
+  const html = j.werke.map(buch).join("");
+  $("#hraster").innerHTML = weiter ? $("#hraster").innerHTML + html : (html || '<div class="leer">Nichts gefunden.</div>');
+  $("#hmehr").hidden = (hseite + 1) * 60 >= j.treffer;
+  if (j.baut && !j.treffer) setTimeout(() => hsuchen(), 15000);
+}
+async function hholen(id, b) {
+  try { const j = await api("/hb/uebertragen", "POST", {id}); b.disabled = true; b.classList.remove("voll");
+    b.textContent = j.schon_da ? "✓ In Emby" : "Wartet …"; melden(j.schon_da ? "Ist schon auf dem Server." : "Wird auf den Server übertragen."); hauftraege(); }
+  catch (e) { melden("Nicht möglich: " + e.message); }
+}
+async function hauftraege() {
+  const a = await api("/hb/auftraege").catch(() => []);
+  const name = {wartet: "Wartet", "läuft": "Wird übertragen", fertig: "✓ In Emby", fehlgeschlagen: "Fehlgeschlagen", "lädt hoch": "Lädt hoch"};
+  const aktiv = a.filter(x => x.status !== "fertig");
+  const fertig = a.filter(x => x.status === "fertig" && Date.now() / 1000 - x.angelegt < 86400);
+  const z = x => zeile({bild: x.cover, titel: x.titel, info: [name[x.status] || x.status, x.fortschritt, x.fehler, x.quelle].filter(Boolean).join(" · "),
+    punkt: x.status === "läuft", knoepfe: ["wartet", "fehlgeschlagen"].includes(x.status) ? `<button class="knopf rot" onclick="hweg('${x.id}')">Entfernen</button>` : ""});
+  document.querySelectorAll(".uebertragungen").forEach(k => { k.hidden = !aktiv.length; k.querySelector(".gruppe").innerHTML = aktiv.map(z).join(""); });
+  document.querySelectorAll(".fertigliste").forEach(k => {
+    k.hidden = !fertig.length;
+    k.querySelector("summary").textContent = `${fertig.length} ${fertig.length === 1 ? "Titel" : "Titel"} heute in Emby angekommen`;
+    if (k.open) k.querySelector(".gruppe").innerHTML = fertig.slice(0, 60).map(z).join("");
+    k.ontoggle = () => { if (k.open) k.querySelector(".gruppe").innerHTML = fertig.slice(0, 60).map(z).join(""); };
+  });
+  if (a.some(x => x.status === "fertig" && !hauftraege.fertig?.has(x.id))) { hauftraege.fertig = new Set(a.filter(x => x.status === "fertig").map(x => x.id)); _auffrischen(); }
+  if (aktiv.some(x => ["wartet", "läuft"].includes(x.status))) { clearTimeout(hauftraege.t); hauftraege.t = setTimeout(() => { hauftraege(); }, 4000); }
+}
+async function hweg(id) { await api(`/hb/auftraege/${id}`, "DELETE"); hauftraege(); }
+$("#hq").addEventListener("input", () => { clearTimeout(hwarte); hwarte = setTimeout(() => hsuchen(), 300); });
+$("#hmehr").onclick = () => { hseite++; hsuchen(true); };
+// Hochladen
+let udateien = [];
+const ablage = $("#ablage");
+$("#u-wahl").onclick = () => $("#u-dateien").click();
+$("#u-ordner").onclick = () => $("#u-ordnerwahl").click();
+$("#u-ordnerwahl").onchange = e => uwahl([...e.target.files]);
+["dragenter", "dragover"].forEach(e => ablage.addEventListener(e, x => { x.preventDefault(); ablage.classList.add("ueber"); }));
+["dragleave", "drop"].forEach(e => ablage.addEventListener(e, x => { x.preventDefault(); ablage.classList.remove("ueber"); }));
+ablage.addEventListener("drop", async e => {
+  // gezogene Ordner rekursiv einlesen (Pfad bleibt erhalten → Themen-/Buchordner)
+  const eintraege = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  const dateien = [];
+  async function lesen(eintrag, pfad) {
+    if (eintrag.isFile) { const f = await new Promise(r => eintrag.file(r)); f.relPfad = pfad + f.name; dateien.push(f); }
+    else { const leser = eintrag.createReader(); let teil;
+      do { teil = await new Promise(r => leser.readEntries(r)); for (const x of teil) await lesen(x, pfad + eintrag.name + "/"); } while (teil.length); }
+  }
+  for (const x of eintraege) await lesen(x, "");
+  uwahl(dateien.length ? dateien : [...e.dataTransfer.files]);
+});
+$("#u-dateien").onchange = e => uwahl([...e.target.files]);
+function uwahl(f) {
+  udateien = f.filter(x => /\.(mp3|m4b|m4a|ogg|opus|flac|aac|jpe?g|png)$/i.test(x.name) && !x.name.startsWith("."));
+  udateien.forEach(x => x.pfad = x.relPfad || x.webkitRelativePath || x.name);
+  udateien.sort((a, b) => a.pfad.localeCompare(b.pfad, "de", {numeric: true}));
+  const mb = udateien.reduce((a, x) => a + x.size, 0) / 1e6;
+  $("#u-info").textContent = udateien.length ? `${udateien.length} Dateien · ${mb.toLocaleString("de-DE", {maximumFractionDigits: 0})} MB` : "Keine passenden Dateien.";
+  const ordner = new Set(udateien.map(x => x.pfad.split("/").slice(0, -1).join("/")).filter(Boolean));
+  if (ordner.size) $("#u-info").textContent += ` aus ${ordner.size} Ordner${ordner.size > 1 ? "n" : ""}`;
+  $("#u-los").disabled = !udateien.some(x => !/\.(jpe?g|png)$/i.test(x.name));
+}
+$("#u-los").onclick = async () => {
+  const b = $("#u-los"); b.disabled = true;
+  try {
+    const {id} = await api("/hb/hochladen", "POST", {titel: $("#u-titel").value.trim(), autor: $("#u-autor").value.trim(), sprecher: $("#u-sprecher").value.trim(), jahr: $("#u-jahr").value.trim()});
+    for (let i = 0; i < udateien.length; i++) {
+      $("#u-info").textContent = `Lade hoch ${i + 1}/${udateien.length}: ${udateien[i].name}`;
+      const r = await fetch(`/hb/hochladen/${id}?name=${encodeURIComponent(udateien[i].pfad)}`, {method: "PUT", body: udateien[i]});
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).fehler || r.status);
+    }
+    const j = await api(`/hb/hochladen/${id}/fertig`, "POST", {}).catch(() => ({}));
+    $("#u-info").textContent = "Hochgeladen – wird jetzt sortiert und in Emby abgelegt."; udateien = []; melden("Hochgeladen."); hauftraege();
+  } catch (e) { $("#u-info").textContent = "Fehler: " + e.message; b.disabled = false; }
+};
+// ---------------- Radiosendungen + Podcasts (gleicher Aufbau, Präfix r/p, Schnittstelle /radio bzw. /pc)
+const REITER = {
+  radio: {p: "r", api: "/radio", kat: "", seite: 0, geladen: false,
+          stand: j => `ARD Sounds – alle ARD-Sender und Deutschlandfunk · ${j.treffer} Sendungen · Folgen landen in Emby unter „Podcasts“`},
+  podcasts: {p: "p", api: "/pc", kat: "", seite: 0, geladen: false,
+          stand: j => $("#pq").value ? `${j.treffer} Treffer aus fyyd.de und Apple Podcasts · Folgen kommen direkt aus dem Feed des Podcasts` : `Deutsche Top-Podcasts je Genre (Apple-Charts) · ${j.treffer} Podcasts · Suche findet auch alles andere über fyyd.de · Folgen landen in Emby unter „Podcasts“`},
+};
+let offen = null, sfolgen = [], sseite = 0, warteR;
+async function rsuchen(name = "radio", weiter) {
+  const r = REITER[name], P = r.p;
+  if (!weiter) r.seite = 0;
+  const q = $("#" + P + "q").value;
+  if (name === "podcasts" && q) $("#" + P + "zahl").textContent = "Suche läuft …";
+  const j = await api(`${r.api}/katalog?q=${encodeURIComponent(q)}&kat=${encodeURIComponent(r.kat)}&seite=${r.seite}`);
+  const kats = Object.entries(j.kategorien).sort((a, b) => b[1] - a[1]);
+  $("#" + P + "kats").innerHTML = [["", kats.reduce((a, [, n]) => a + n, 0)], ...kats].map(([k, n]) => `<button class="${k === r.kat ? "an" : ""}" data-k="${esc(k)}">${esc(k || "Alle")} <span style="opacity:.55">${n}</span></button>`).join("");
+  $("#" + P + "kats").querySelectorAll("button").forEach(b => b.onclick = () => { r.kat = b.dataset.k; rsuchen(name); });
+  $("#" + P + "stand").textContent = j.baut && !j.treffer ? "Verzeichnis wird aufgebaut … (einige Minuten)" : r.stand(j);
+  $("#" + P + "zahl").textContent = `${j.treffer} ${name === "radio" ? "Sendungen" : "Podcasts"}`;
+  const html = j.sendungen.map(x => `<div class="buch" style="cursor:pointer" onclick="sendung('${name}', '${esc(x.id)}')" title="${esc(x.beschreibung)}"><div class="bild" style="background-image:url('${esc(x.cover)}')">${x.abo ? '<span class="marke">Abonniert</span>' : ""}</div>
+    <div class="t">${esc(x.titel)}</div><div class="a">${esc(x.sender)}</div><div class="a">${x.folgen ? x.folgen + " Folgen" : ""}${x.neu ? " · neu " + datum(x.neu) : ""}${x.verzeichnis && x.kategorie === "Suche" ? " · " + esc(x.verzeichnis) : ""}</div></div>`).join("");
+  $("#" + P + "raster").innerHTML = weiter ? $("#" + P + "raster").innerHTML + html : (html || '<div class="leer">Nichts gefunden.</div>');
+  $("#" + P + "mehr").hidden = (r.seite + 1) * 60 >= j.treffer;
+  if (j.baut && !j.treffer) setTimeout(() => rsuchen(name), 15000);
+}
+// modus: "oeffnen" (neu laden), "auffrischen" (nur Status), "mehr" (nächste 50 Folgen)
+async function sendung(name, id, modus = "oeffnen") {
+  const r = REITER[name];
+  offen = {name, id};
+  const b = $("#blatt"), inh = $("#blatt-inhalt");
+  if (modus === "oeffnen") { sseite = 0; sfolgen = []; inh.innerHTML = '<div class="leer">Lade Folgen …</div>'; b.hidden = false; requestAnimationFrame(() => b.classList.add("offen")); }
+  if (modus === "mehr") sseite++;
+  try {
+    const j = await api(`${r.api}/sendung?id=${encodeURIComponent(id)}&seite=${modus === "auffrischen" ? 0 : sseite}`);
+    if (modus === "auffrischen") { const st = Object.fromEntries(j.folgen.map(f => [f.id, f.status])); sfolgen.forEach(f => { if (f.id in st) f.status = st[f.id]; }); }
+    else sfolgen = sfolgen.concat(j.folgen);
+    const nOffen = sfolgen.filter(f => !f.status).length;
+    inh.innerHTML = `<button class="zu" onclick="blattZu()" aria-label="Schließen">✕</button>
+      <div class="kopfzeile"><div class="bild" style="background-image:url('${esc(j.cover)}')"></div><div>
+        <h3>${esc(j.titel)}</h3><div class="info" style="color:var(--zweit)">${esc(j.sender)} · ${j.gesamt} Folgen</div>
+        <div class="text" style="color:var(--zweit);font-size:14px;margin-top:6px">${esc(j.beschreibung.slice(0, 400))}</div>
+        <div class="knoepfe"><button class="knopf ${j.abo ? "" : "voll"}" onclick="abo('${name}', '${esc(j.id)}', ${!j.abo}, this)" data-titel="${esc(j.titel)}" data-sender="${esc(j.sender)}">${j.abo ? "Abo beenden" : "Abonnieren"}</button>
+        ${nOffen ? `<button class="knopf" onclick="alleFolgen()">Alle ${nOffen} angezeigten aufnehmen</button>` : ""}</div></div></div>
+      <div class="gruppe">${sfolgen.map(f => zeile({bild: f.cover, titel: f.titel, info: [datum(f.datum), dauer(f.dauer), f.verfuegbar_bis ? "bis " + datum(f.verfuegbar_bis) : ""].filter(Boolean).join(" · "), text: f.beschreibung,
+        knoepfe: `<button class="knopf spielen" onclick="spielen('${esc(f.id)}')" aria-label="Abspielen">▶</button>` + (f.status === "da" ? '<button class="knopf" disabled style="color:var(--gruen);background:none">✓ In Emby</button>' : f.status ? `<button class="knopf" disabled>${f.status === "läuft" ? "Lädt …" : "Wartet …"}</button>` : `<button class="knopf voll" onclick="folge('${esc(f.id)}', this)">Aufnehmen</button>`)})).join("")}</div>
+      ${sfolgen.length < j.gesamt ? `<button class="knopf mehr" onclick="sendung(offen.name, offen.id, 'mehr')">Ältere Folgen</button>` : ""}`;
+  } catch (e) { inh.innerHTML = `<button class="zu" onclick="blattZu()">✕</button><div class="leer">${esc(e.message)}</div>`; }
+}
+function blattZu() { const b = $("#blatt"); b.classList.remove("offen"); offen = null; if (typeof MT !== "undefined") { MT.offen = null; MT.video = null; document.querySelector(".spieler-v")?.pause(); } setTimeout(() => b.hidden = true, 250); }
+$("#blatt").addEventListener("click", e => { if (e.target.id === "blatt") blattZu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && offen) blattZu(); });
+async function folge(id, b) { await api(REITER[offen.name].api + "/aufnehmen", "POST", {ids: [id]}); b.disabled = true; b.classList.remove("voll"); b.textContent = "Wartet …"; sfolgen.find(f => f.id === id).status = "wartet"; hauftraege(); }
+async function alleFolgen() { const ids = sfolgen.filter(f => !f.status).map(f => f.id); const j = await api(REITER[offen.name].api + "/aufnehmen", "POST", {ids}); melden(`${j.neu} Folgen werden auf den Server übertragen.`); sendung(offen.name, offen.id, "auffrischen"); hauftraege(); }
+async function abo(name, id, an, b) {
+  await api(REITER[name].api + "/abo", "POST", {id, an, titel: b.dataset.titel, sender: b.dataset.sender});
+  melden(an ? "Abonniert – neue Folgen kommen von selbst, die neueste sofort." : "Abo beendet."); sendung(name, id, "auffrischen"); rabos(); rsuchen(name); hauftraege();
+}
+async function rabos() {
+  const a = await api("/radio/abos").catch(() => []);
+  for (const name of ["radio", "podcasts"]) {
+    const P = REITER[name].p, liste = a.filter(x => (x.art || "radio") === (name === "radio" ? "radio" : "pc"));
+    $("#" + P + "abos-box").hidden = !liste.length;
+    $("#" + P + "abos").innerHTML = liste.map(x => zeile({titel: x.titel, info: `${x.sender} · seit ${datum(x.seit)}`, knoepfe: `<button class="knopf" onclick="sendung('${name}', '${esc(x.id)}')">Folgen</button>`})).join("");
+  }
+}
+for (const name of ["radio", "podcasts"]) {
+  const P = REITER[name].p;
+  $("#" + P + "q").addEventListener("input", () => { clearTimeout(warteR); warteR = setTimeout(() => rsuchen(name), name === "podcasts" ? 600 : 300); });
+  $("#" + P + "mehr").onclick = () => { REITER[name].seite++; rsuchen(name, true); };
+}
+// ---------------- Mediathek (alle öffentlich-rechtlichen Mediatheken → Emby „Filme“ / „Serien“)
+// Bedienung nach iOS: Zeile antippen = Detailblatt; rechts ein Laden-Knopf, dessen kleines Symbol das Ziel zeigt
+// (Filmstreifen = Emby „Filme“, Fernseher = Emby „Serien“). Ziel umstellen im Detailblatt.
+const MT = {geladen: false, seite: 0, lang: false, alle: false, liste: [], blatt: null, info: {}};
+const MSENDER = ["ARD", "ZDF", "ARTE.DE", "3Sat", "PHOENIX", "ZDFneo", "ZDF-tivi", "KiKA", "BR", "HR", "MDR", "NDR", "Radio Bremen TV", "RBB", "SR", "SWR", "WDR", "ARD-alpha", "tagesschau24", "ONE", "Funk.net", "DW", "ORF", "SRF"];
+$("#msender").innerHTML += MSENDER.map(s => `<option>${esc(s)}</option>`).join("");
+const SVG = (d, g = 22) => `<svg width="${g}" height="${g}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  film: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/>',
+  tv: '<rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><path d="M8 21h8M12 17.5V21"/>',
+  laden: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7v9M8 12.5l4 4 4-4"/>',
+  fertig: '<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/>',
+  wartet: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3.5 2"/>',
+  stapel: '<rect x="3" y="9" width="18" height="11" rx="2.5"/><path d="M5.5 6h13M8 3h8"/>',
+  glocke: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  glockeAn: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  fehler: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v6M12 16.5v.5"/>',
+  play: '<circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/>',
+  aufnahme: '<rect x="2.5" y="5" width="19" height="12.5" rx="2.5"/><circle cx="12" cy="11.25" r="3" fill="currentColor"/><path d="M8 21h8"/>',
+};
+const ZIEL = {film: "Emby „Filme“", serie: "Emby „Serien“", aufnahme: "Emby „TV Aufnahmen“"};
+const ZIELSYM = {film: "film", serie: "tv", aufnahme: "aufnahme"};
+const tagMT = t => t ? new Date(t * 1000).toLocaleDateString("de-DE", {day: "numeric", month: "short", year: "numeric"}) : "";
+const nummer = f => f.staffel != null && f.folge != null ? `S${String(f.staffel).padStart(2, "0")}E${String(f.folge).padStart(2, "0")}` : "";
+const alleF = () => MT.liste.concat(MT.blatt?.folgen || []);
+const MLEGENDE = `<span class="legende">${SVG(IC.play, 15)} ansehen · ${SVG(IC.laden, 15)} auf den Server laden · ${SVG(IC.film, 13)} landet in Emby „Filme“ · ${SVG(IC.tv, 13)} in „Serien“ · ${SVG(IC.aufnahme, 13)} in „TV Aufnahmen“ · ${SVG(IC.fertig, 15)} schon da</span>`;
+function mknopf(f, gross) {
+  const g = gross ? 30 : 26;
+  if (f.status === "fertig") return `<span class="mk da" title="Ist in ${ZIEL[f.art || f.vorschlag]}" aria-label="Schon in Emby">${SVG(IC.fertig, g)}</span>`;
+  if (f.status === "läuft") return `<span class="mk" title="Wird gerade auf den Server geladen" aria-label="Lädt">${SVG(IC.laden, g)}<i class="drehen"></i></span>`;
+  if (f.status === "wartet") return `<span class="mk" title="Wartet auf den Server" aria-label="Wartet">${SVG(IC.wartet, g)}</span>`;
+  const art = f.art || f.vorschlag;
+  return `<button class="mk los" onclick="event.stopPropagation(); mholen('${f.id}', this)" title="Auf den Server laden – landet in ${ZIEL[art]}" aria-label="Auf den Server laden, Ziel ${ZIEL[art]}">${SVG(IC.laden, g)}<span class="ziel">${SVG(IC[ZIELSYM[art] || "tv"], 13)}</span></button>`;
+}
+function mzeile(f, imBlatt) {
+  const info = [imBlatt ? "" : f.sender, f.jahr, f.zeit ? "online seit " + tagMT(f.zeit) : "", dauer(f.dauer), (f.art || f.vorschlag) === "serie" ? nummer(f) : ""].filter(Boolean).join(" · ");
+  const marken = (f.hd ? '<span class="mm">HD</span>' : "") + (f.untertitel ? '<span class="mm" title="mit Untertiteln">UT</span>' : "");
+  return `<div class="zeile mtz" onclick="mdetail('${f.id}')" role="button" tabindex="0">
+    <div class="vorschau" data-id="${f.id}"></div>
+    <div class="mitte"><div class="titel">${esc(f.titel)}</div><div class="info">${imBlatt ? "" : esc(f.thema) + " · "}${esc(info)} ${marken}</div>
+      <div class="text" data-text="${f.id}">${esc(MT.info[f.id]?.beschreibung || f.beschreibung)}</div></div>
+    <div class="aktion"><button class="mk los" onclick="event.stopPropagation(); mspielen('${f.id}')" title="Jetzt ansehen" aria-label="Jetzt ansehen">${SVG(IC.play, 26)}</button>${mknopf(f)}</div></div>`;
+}
+// Vorschaubilder + volle Texte erst holen, wenn die Zeile sichtbar wird (höchstens 4 gleichzeitig)
+let mlaufend = 0; const mschlange = [];
+const mbeobachter = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { mbeobachter.unobserve(x.target); mschlange.push(x.target.dataset.id); mweiter(); } }), {rootMargin: "300px"});
+function mweiter() {
+  while (mlaufend < 4 && mschlange.length) {
+    const id = mschlange.shift(); mlaufend++;
+    mdetails(id).finally(() => { mlaufend--; mweiter(); });
+  }
+}
+async function mdetails(id) {
+  if (!MT.info[id]) MT.info[id] = await api(`/mt/details?id=${id}`).catch(() => ({}));
+  const d = MT.info[id];
+  document.querySelectorAll(`.vorschau[data-id="${id}"]`).forEach(v => { if (d.bild) v.style.backgroundImage = `url('/mt/bild?id=${id}')`; else v.classList.add("ohne"); });
+  if (d.beschreibung) document.querySelectorAll(`[data-text="${id}"]`).forEach(t => t.textContent = d.beschreibung);
+  return d;
+}
+function mbilder(wurzel) { wurzel.querySelectorAll(".vorschau:not([style])").forEach(v => MT.info[v.dataset.id] ? mdetails(v.dataset.id) : mbeobachter.observe(v)); }
+async function msuchen(weiter) {
+  if (!weiter) MT.seite = 0;
+  const q = $("#mq").value.trim(), s = $("#msender").value;
+  if (!q && !MT.lang && !MT.alle && !weiter) { if (s) { MT.rubrik = null; return msenderZeigen(s); } MT.sender = null; return mstoebern(); }
+  $("#mstoebern").hidden = true; $("#mzahl").hidden = false;
+  if (!weiter) $("#mliste").innerHTML = leer("Suche in den Mediatheken …");
+  try {
+    const j = await api(`/mt/suche?q=${encodeURIComponent(q)}&sender=${encodeURIComponent(s)}&seite=${MT.seite}&lang=${MT.lang ? 1 : 0}&alle=${MT.alle ? 1 : 0}`);
+    MT.liste = weiter ? MT.liste.concat(j.treffer) : j.treffer;
+    MT.quelle = "suche";
+    $("#mzahl").textContent = q || s ? `${j.gesamt.toLocaleString("de-DE")} Treffer` : "Neueste Spielfilme";
+    $("#mstand").innerHTML = `ARD, ZDF, arte, 3sat, KiKA, ORF, SRF und die Dritten${j.stand ? " · Stand " + uhr(j.stand) : ""}<br>
+      ${MLEGENDE}`;
+    $("#mliste").innerHTML = MT.liste.map(f => mzeile(f)).join("") || leer("Nichts gefunden.");
+    mbilder($("#mliste"));
+    $("#mmehr").hidden = !j.mehr;
+  } catch (e) { $("#mliste").innerHTML = leer(esc(e.message)); }
+}
+function mneuZeichnen() {
+  if (MT.quelle === "stoebern" && MT.kart === "sendungen") { if (MT.offen) mdetailZeichnen(); return; }
+  $("#mliste").innerHTML = MT.liste.map(f => mzeile(f)).join("") || leer("Nichts gefunden."); mbilder($("#mliste"));
+  if (MT.offen) mdetailZeichnen();
+}
+async function mholen(id, b) {
+  const f = alleF().find(x => x.id === id), art = f.art || f.vorschlag;
+  try {
+    if (b) b.disabled = true;
+    await api("/mt/holen", "POST", {id, art});
+    alleF().forEach(x => { if (x.id === id) x.status = "wartet"; });
+    melden(`Kommt auf den Server – landet in ${ZIEL[art]}.`); mneuZeichnen(); mauftraege();
+  } catch (e) { if (b) b.disabled = false; melden("Nicht möglich: " + e.message); }
+}
+async function mauftraege() {
+  const a = await api("/mt/auftraege").catch(() => []);
+  const aktiv = a.filter(x => x.status !== "fertig"), fertig = a.filter(x => x.status === "fertig" && Date.now() / 1000 - (x.ende || x.angelegt) < 3 * 86400);
+  const z = x => zeile({titel: x.titel, punkt: x.status === "läuft",
+    info: [{film: "Filme", serie: "Serien", aufnahme: "TV Aufnahmen"}[x.art] || "Serien", x.sender, x.qualitaet, x.status === "wartet" ? "wartet" : "", x.fortschritt, x.fehler, x.groesse_mb ? (x.groesse_mb / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + " GB" : ""].filter(Boolean).join(" · "),
+    knoepfe: ["wartet", "fehlgeschlagen"].includes(x.status) ? `<button class="knopf rot" onclick="mweg('${x.id}')">Entfernen</button>` : ""});
+  $("#mt-laeuft-box").hidden = !aktiv.length; $("#mt-laeuft").innerHTML = aktiv.map(z).join("");
+  const k = $("#mt-fertig"); k.hidden = !fertig.length;
+  k.querySelector("summary").textContent = `${fertig.length} ${fertig.length === 1 ? "Sendung" : "Sendungen"} in den letzten Tagen in Emby angekommen`;
+  const fuellen = () => { if (k.open) k.querySelector(".gruppe").innerHTML = fertig.map(z).join(""); };
+  fuellen(); k.ontoggle = fuellen;
+  const st = Object.fromEntries(a.map(x => [x.id, x.status])); let anders = false;
+  for (const f of alleF()) if (f.id in st && f.status !== st[f.id]) { f.status = st[f.id]; anders = true; }
+  if (anders) mneuZeichnen();
+  clearTimeout(mauftraege.t);
+  if (aktiv.some(x => ["wartet", "läuft"].includes(x.status))) mauftraege.t = setTimeout(mauftraege, 4000);
+}
+async function mweg(id) { await api(`/mt/auftraege/${id}`, "DELETE"); mauftraege(); }
+async function mabos() {
+  const a = await api("/mt/abos").catch(() => []);
+  $("#mabos-box").hidden = !a.length;
+  $("#mabos").innerHTML = a.map(x => zeile({titel: x.thema, info: `${x.sender} · neue Folgen kommen von selbst`,
+    knoepfe: `<button class="mk los" onclick="mreihe(${JSON.stringify(x.thema).replace(/"/g, "&quot;")}, '${esc(x.sender)}')" title="Alle Folgen" aria-label="Alle Folgen">${SVG(IC.stapel, 24)}</button>`})).join("");
+}
+// Detailblatt: großes Bild, ganzer Text, Ziel wählen, laden; bei Serien darunter alle Folgen + Abo
+function mdetail(id) {
+  const neuSerie = !MT.blatt || !MT.blatt.folgen.some(x => x.id === id);
+  MT.offen = id; if (neuSerie) MT.blatt = null;
+  MT.staffel = alleF().find(x => x.id === id)?.staffel ?? null;
+  const b = $("#blatt"); b.hidden = false; requestAnimationFrame(() => b.classList.add("offen"));
+  offen = {name: "mediathek"};
+  mdetailZeichnen();
+  mdetails(id).then(() => MT.offen === id && mdetailZeichnen());
+  const f = alleF().find(x => x.id === id);
+  if (f && f.vorschlag === "serie" && neuSerie) mreiheLaden(f.thema, f.sender);
+}
+function mdetailZeichnen() {
+  const f = alleF().find(x => x.id === MT.offen); if (!f) return;
+  const d = MT.info[f.id] || {}, art = f.art || f.vorschlag, frei = !f.status;
+  const r = MT.blatt;
+  // Staffeln: Knöpfe wie in der TV-App, darunter nur die Folgen der gewählten Staffel (aufsteigend)
+  let staffeln = [], folgen = [];
+  if (r) {
+    const zahl = {}; r.folgen.forEach(x => { zahl[x.staffel ?? "–"] = (zahl[x.staffel ?? "–"] || 0) + 1; });
+    staffeln = Object.keys(zahl).sort((a, b) => a === "–" ? 1 : b === "–" ? -1 : a - b).map(k => [k, zahl[k]]);
+    if (!(String(MT.staffel ?? "–") in zahl)) MT.staffel = staffeln.length ? (staffeln[staffeln.length - 1][0] === "–" && staffeln.length > 1 ? +staffeln[staffeln.length - 2][0] : staffeln[staffeln.length - 1][0] === "–" ? null : +staffeln[staffeln.length - 1][0]) : null;
+    folgen = r.folgen.filter(x => String(x.staffel ?? "–") === String(MT.staffel ?? "–"))
+      .sort((a, b) => a.folge != null && b.folge != null ? a.folge - b.folge : b.zeit - a.zeit);
+  }
+  const sname = k => k === "–" ? "Ohne Nummer" : `Staffel ${k}`;
+  $("#blatt-inhalt").innerHTML = `<button class="zu" onclick="blattZu()" aria-label="Schließen">✕</button>
+    ${MT.video?.id === f.id ? `<video class="grossbild spieler-v" src="${esc(MT.video.url)}" controls autoplay playsinline poster="${d.bild ? "/mt/bild?id=" + f.id : ""}" onerror="mvideoFehler()"></video>`
+      : `<div class="grossbild${d.bild ? "" : " ohne"}" style="${d.bild ? `background-image:url('/mt/bild?id=${f.id}')` : ""}"></div>`}
+    <h3 class="mt-t">${esc(f.titel)}</h3>
+    <div class="info" style="color:var(--zweit)">${esc(f.sender)} · ${esc(f.thema)}${f.jahr ? " · " + f.jahr : ""} · <span title="Datum, an dem der Sender die Sendung (oft als Wiederholung) in die Mediathek gestellt hat – nicht die Erstausstrahlung">online seit ${tagMT(f.zeit)}</span> · ${dauer(f.dauer)}${f.hd ? " · HD" : ""}${f.untertitel ? " · Untertitel" : ""}${f.seite ? ` · <a href="${esc(f.seite)}" target="_blank" rel="noopener noreferrer">beim Sender ansehen</a>` : ""}</div>
+    <p class="volltext">${esc(d.beschreibung || f.beschreibung)}</p>
+    <div class="zielwahl drei" role="radiogroup" aria-label="Wohin in Emby">
+      <button role="radio" aria-checked="${art === "film"}" class="${art === "film" ? "an" : ""}" ${frei ? "" : "disabled"} onclick="mziel('film')">${SVG(IC.film, 26)}<span>Filme</span></button>
+      <button role="radio" aria-checked="${art === "serie"}" class="${art === "serie" ? "an" : ""}" ${frei ? "" : "disabled"} onclick="mziel('serie')">${SVG(IC.tv, 26)}<span>Serien${nummer(f) ? " · " + nummer(f) : ""}</span></button>
+      <button role="radio" aria-checked="${art === "aufnahme"}" class="${art === "aufnahme" ? "an" : ""}" ${frei ? "" : "disabled"} onclick="mziel('aufnahme')" title="Einzeln ablegen wie eine TV-Aufnahme – nicht als Film oder Serie">${SVG(IC.aufnahme, 26)}<span>TV Aufnahmen</span></button>
+    </div>
+    <div class="ladezeile">${MT.video?.id === f.id ? "" : `<button class="knopf voll grossknopf" onclick="mspielen('${f.id}')">${SVG(IC.play, 20)} Ansehen</button>&nbsp;`}${frei ? `<button class="knopf grossknopf" onclick="mholen('${f.id}')">${SVG(IC.laden, 20)} Auf den Server</button>`
+      : f.status === "fertig" ? `<span class="da">${SVG(IC.fertig, 20)} In ${ZIEL[art]}</span>` : `<span>${SVG(IC.wartet, 20)} ${f.status === "läuft" ? "Wird geladen …" : "Wartet …"}</span>`}</div>
+    ${art === "serie" || f.vorschlag === "serie" || r?.folgen.length > 1 ? `<h2 style="margin-left:0">${r ? `${esc(r.serie)} · ${r.folgen.length} Folgen in ${staffeln.length} ${staffeln.length === 1 ? "Staffel" : "Staffeln"}` : "Alle Folgen"}
+       ${r ? `<button class="mk los abo" onclick="mabo()" title="${r.abo ? "Abo beenden" : "Abonnieren: neue Folgen kommen von selbst"}" aria-label="${r.abo ? "Abo beenden" : "Abonnieren"}">${SVG(r.abo ? IC.glockeAn : IC.glocke, 22)}</button>
+       ${folgen.some(x => !x.status) ? `<button class="mk los" onclick="malle()" title="Alle Folgen von ${sname(String(MT.staffel ?? "–"))} auf den Server laden" aria-label="Ganze Staffel laden">${SVG(IC.stapel, 22)}<span class="ziel">${SVG(IC.laden, 13)}</span></button>` : ""}` : ""}</h2>
+       ${staffeln.length > 1 ? `<div class="chips" id="mstaffeln">${staffeln.map(([k, n]) => `<button class="${String(MT.staffel ?? "–") === k ? "an" : ""}" onclick="mstaffel('${k}')">${sname(k)} <span style="opacity:.55">${n}</span></button>`).join("")}</div>` : ""}
+       <div class="gruppe" id="mreihe">${r ? folgen.map(x => mzeile(x, true)).join("") || leer("Keine weiteren Folgen.") : leer("Lade Folgen …")}</div>` : ""}`;
+  document.querySelector("#mstaffeln .an")?.scrollIntoView({block: "nearest", inline: "center"});
+  if (r) mbilder($("#mreihe"));
+}
+function mstaffel(k) { MT.staffel = k === "–" ? null : +k; const y = $("#blatt .inhalt").scrollTop; mdetailZeichnen(); $("#blatt .inhalt").scrollTop = y; }
+// Ansehen: direkt vom Sender im Blatt abspielen (nichts wird gespeichert)
+async function mspielen(id) {
+  try {
+    const v = await api(`/mt/video?id=${id}`);
+    MT.video = {id, url: v.url};
+    if (MT.offen !== id) mdetail(id); else mdetailZeichnen();
+    const el = document.querySelector(".spieler-v");
+    if (el && v.url.includes(".m3u8") && !el.canPlayType("application/vnd.apple.mpegurl")) mvideoFehler();
+  } catch (e) { melden("Nicht abspielbar: " + e.message); }
+}
+function mvideoFehler() {
+  const f = alleF().find(x => x.id === MT.offen);
+  melden("Dieser Browser kann den Sender-Datenstrom nicht abspielen – öffne ihn beim Sender.");
+  if (f?.seite) window.open(f.seite, "_blank", "noopener");
+}
+function mziel(art) { alleF().forEach(x => { if (x.id === MT.offen) x.art = art; }); mneuZeichnen(); }
+async function mreiheLaden(thema, sender) {
+  try { const j = await api(`/mt/sendung?thema=${encodeURIComponent(thema)}&sender=${encodeURIComponent(sender)}`); if (MT.offen) { MT.blatt = j; mdetailZeichnen(); } }
+  catch (e) { const g = $("#mreihe"); if (g) g.innerHTML = leer(esc(e.message)); }
+}
+async function mreihe(thema, sender) {
+  // Abo-Zeile: erste Folge der Sendung als Detail öffnen
+  const j = await api(`/mt/sendung?thema=${encodeURIComponent(thema)}&sender=${encodeURIComponent(sender)}`);
+  if (!j.folgen.length) return melden("Gerade keine Folgen in der Mediathek.");
+  MT.liste = MT.liste.filter(x => x.id !== j.folgen[0].id).concat([j.folgen[0]]);
+  mdetail(j.folgen[0].id); MT.blatt = j; mdetailZeichnen();
+}
+async function mabo() {
+  const r = MT.blatt;
+  await api("/mt/abo", "POST", {thema: r.thema, sender: r.sender, an: !r.abo, art: alleF().find(x => x.id === MT.offen)?.art === "aufnahme" ? "aufnahme" : "serie"});
+  r.abo = !r.abo; mdetailZeichnen(); mabos(); setTimeout(mauftraege, 2500);
+  melden(r.abo ? "Abonniert – neue Folgen kommen von selbst, die neueste sofort." : "Abo beendet.");
+}
+async function malle() {
+  const st = String(MT.staffel ?? "–");
+  const ids = MT.blatt.folgen.filter(x => !x.status && String(x.staffel ?? "–") === st).map(x => x.id);
+  const art = alleF().find(x => x.id === MT.offen)?.art === "aufnahme" ? "aufnahme" : "serie";
+  const r = await api("/mt/holen", "POST", {ids, art});
+  MT.blatt.folgen.forEach(x => { if (ids.includes(x.id)) { x.status = "wartet"; x.art = art; } });
+  melden(`${r.neu} Folgen kommen auf den Server – landen in ${ZIEL[art]}.`); mneuZeichnen(); mauftraege();
+}
+// ---- Stöbern (Olaf 07.12.): Sender als Kacheln → Rubriken → Sendungen → Folgen
+const MRUB = {"Serien": "Serien", "Filme": "Filme", "Dokumentationen": "Dokus", "Shows": "Shows", "Kinder": "Kinder", "Sport": "Sport", "Nachrichten & Magazine": "Nachrichten & Magazine", "Weiteres": "Weiteres"};
+const zahlDE = n => n.toLocaleString("de-DE");
+async function mstoebern() {
+  $("#mstoebern").hidden = false; $("#mmehr").hidden = true; $("#mliste").innerHTML = ""; MT.quelle = "stoebern";
+  if (MT.sender) return msenderZeigen(MT.sender, MT.rubrik);
+  $("#mrubriken").hidden = true; $("#mzahl").hidden = true; $("#mkopf").hidden = false;
+  $("#mkopf").innerHTML = `<b style="font-size:20px">Sender</b><span style="flex:1"></span><button class="ordnenknopf" onclick="mordnen()">${MT.ordnen ? "Fertig" : "Anordnen"}</button>`;
+  try {
+    const j = MT.senderliste || (MT.senderliste = await api("/mt/sender"));
+    $("#mstand").innerHTML = `Alle Mediatheken${j.stand ? " · Verzeichnis vom " + uhr(j.stand) + ", wird alle 6 Stunden aufgefrischt" : ""}<br>${MLEGENDE}`;
+    $("#mkacheln").className = "kacheln" + (MT.ordnen ? " ordnen" : "");
+    $("#mkacheln").innerHTML = j.sender.map((s, i) => `<button class="kachel" data-sender="${esc(s.id)}" draggable="${MT.ordnen}" onclick="MT.ordnen || msenderZeigen('${esc(s.id)}')" aria-label="${esc(s.name)}">
+      <span class="schieb l"><span role="button" tabindex="0" onclick="event.stopPropagation(); mschieben(${i}, -1)" aria-label="Nach vorn"><b>‹</b></span></span>
+      <span class="schieb r"><span role="button" tabindex="0" onclick="event.stopPropagation(); mschieben(${i}, 1)" aria-label="Nach hinten"><b>›</b></span></span>
+      <div class="kb" style="${s.logo ? `background-image:url('/mt/logo?sender=${encodeURIComponent(s.id)}');background-size:contain` : ""}">${s.logo ? "" : `<b style="display:grid;place-items:center;height:100%;color:#000">${esc(s.name)}</b>`}</div>
+      <div class="ku">${esc(s.name)} · ${zahlDE(s.anzahl)} Beiträge</div></button>`).join("");
+  } catch (e) { $("#mkacheln").innerHTML = leer("Das Verzeichnis wird gerade aufgebaut – Suche geht schon: " + esc(e.message)); }
+}
+// Sender selbst anordnen (Olaf 07.12.): „Anordnen“ → ziehen oder ‹ ›, gilt auch für Kodi
+function mordnen() { MT.ordnen = !MT.ordnen; mstoebern(); if (MT.ordnen) mziehenAn(); }
+async function mfolgeSpeichern(ids) {
+  const nach = Object.fromEntries(MT.senderliste.sender.map(s => [s.id, s]));
+  MT.senderliste.sender = ids.map(i => nach[i]);
+  await api("/mt/senderfolge", "POST", {folge: ids}).catch(e => melden("Nicht gespeichert: " + e.message));
+  await mstoebern(); mziehenAn();
+}
+function mschieben(i, r) {
+  const ids = MT.senderliste.sender.map(s => s.id), j = i + r;
+  if (j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]]; mfolgeSpeichern(ids);
+}
+function mziehenAn() {
+  let quelle = null;
+  $("#mkacheln").querySelectorAll(".kachel").forEach(k => {
+    k.ondragstart = e => { quelle = k.dataset.sender; k.classList.add("zieht"); e.dataTransfer.effectAllowed = "move"; };
+    k.ondragend = () => k.classList.remove("zieht");
+    k.ondragover = e => e.preventDefault();
+    k.ondrop = e => {
+      e.preventDefault(); const ziel = k.dataset.sender; if (!quelle || quelle === ziel) return;
+      const ids = MT.senderliste.sender.map(s => s.id).filter(x => x !== quelle);
+      ids.splice(ids.indexOf(ziel) + (MT.senderliste.sender.findIndex(s => s.id === quelle) < MT.senderliste.sender.findIndex(s => s.id === ziel) ? 1 : 0), 0, quelle);
+      mfolgeSpeichern(ids);
+    };
+  });
+}
+async function msenderZeigen(sender, rubrik) {
+  MT.sender = sender; MT.quelle = "stoebern"; MT.ordnen = false; $("#mstoebern").hidden = false; $("#mzahl").hidden = false; $("#msender").value = sender;
+  const name = MT.senderliste?.sender.find(s => s.id === sender)?.name || sender;
+  $("#mkopf").hidden = false;
+  $("#mkopf").innerHTML = `<button class="zurueck" onclick="MT.sender = null; MT.rubrik = null; $('#msender').value = ''; mstoebern()">‹ Sender</button><img src="/mt/logo?sender=${encodeURIComponent(sender)}" alt="${esc(name)}">`;
+  const j = await api(`/mt/rubriken?sender=${encodeURIComponent(sender)}`).catch(e => ({rubriken: [], fehler: e.message}));
+  MT.rubrik = rubrik || MT.rubrik && j.rubriken.some(r => r.rubrik === MT.rubrik) && MT.rubrik || j.rubriken[0]?.rubrik;
+  $("#mrubriken").hidden = false;
+  $("#mrubriken").innerHTML = j.rubriken.map(r => `<button class="${r.rubrik === MT.rubrik ? "an" : ""}" onclick="mrubrik('${r.rubrik}')">${MRUB[r.rubrik] || r.rubrik} <span style="opacity:.55">${zahlDE(r.rubrik === "Filme" ? r.beitraege : r.sendungen)}</span></button>`).join("");
+  MT.kseite = 0; mrubrikLaden();
+}
+function mrubrik(r) { MT.rubrik = r; msenderZeigen(MT.sender, r); }
+async function mrubrikLaden(weiter) {
+  const name = MT.senderliste?.sender.find(s => s.id === MT.sender)?.name || MT.sender;
+  if (!weiter) { $("#mkacheln").innerHTML = ""; $("#mliste").innerHTML = leer("Lade …"); }
+  try {
+    const j = await api(`/mt/sendungen?sender=${encodeURIComponent(MT.sender)}&rubrik=${encodeURIComponent(MT.rubrik)}&seite=${MT.kseite}`);
+    $("#mzahl").textContent = `${name} · ${MRUB[MT.rubrik] || MT.rubrik}`; MT.kart = j.art;
+    if (j.art === "filme") {
+      MT.liste = weiter ? MT.liste.concat(j.filme) : j.filme;
+      $("#mkacheln").innerHTML = "";
+      $("#mliste").innerHTML = MT.liste.map(f => mzeile(f)).join("") || leer("Gerade keine Filme.");
+      mbilder($("#mliste"));
+    } else {
+      MT.sendungen = weiter ? MT.sendungen.concat(j.sendungen) : j.sendungen;
+      $("#mliste").innerHTML = MT.sendungen.length ? "" : leer("Gerade nichts in dieser Rubrik.");
+      $("#mkacheln").className = "kacheln sendungen";
+      $("#mkacheln").innerHTML = MT.sendungen.map((x, i) => `<button class="kachel" onclick="msendungOeffnen(${i})">
+        <div class="kb vorschau" data-id="${x.bild_id}"></div>
+        <div class="kt">${esc(x.thema)}</div><div class="ku">${zahlDE(x.anzahl)} ${x.anzahl === 1 ? "Beitrag" : "Beiträge"} ${x.neueste ? (x.neueste * 1000 > Date.now() ? " · ab " : " · neu ") + tagMT(x.neueste) : ""}</div></button>`).join("");
+      mbilder($("#mkacheln"));
+    }
+    $("#mmehr").hidden = !j.mehr;
+  } catch (e) { $("#mliste").innerHTML = leer(esc(e.message)); }
+}
+async function msendungOeffnen(i) {
+  const x = MT.sendungen[i];
+  try { await mreihe(x.thema, MT.sender); } catch (e) { melden("Nicht möglich: " + e.message); }
+}
+let mwarte;
+$("#mq").addEventListener("input", () => { clearTimeout(mwarte); mwarte = setTimeout(() => msuchen(), 450); });
+$("#msender").onchange = () => msuchen();
+$("#mmehr").onclick = () => { if (MT.quelle === "stoebern") { MT.kseite++; mrubrikLaden(true); } else { MT.seite++; msuchen(true); } };
+$("#mchips").querySelectorAll("button").forEach(b => b.onclick = () => { MT[b.dataset.f] = !MT[b.dataset.f]; b.classList.toggle("an", MT[b.dataset.f]); msuchen(); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.classList?.contains("mtz")) e.target.click(); });
+// ---------------- Player: übertragene Folgen vom Server, alle anderen direkt vom Anbieter
+let spJetzt = null, spSendung = null;
+const sp = $("#sp-audio");
+const mmss = t => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
+function lager(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function spielen(id) {
+  const f = sfolgen.find(x => x.id === id); if (!f) return;
+  const kopf = $("#blatt-inhalt h3")?.textContent || "";
+  spJetzt = f.id;
+  sp.src = f.status === "da" ? `/hb/datei?werk=${encodeURIComponent(f.id)}` : f.audio;
+  $("#sp-bild").src = f.cover || $("#blatt-inhalt .kopfzeile .bild")?.style.backgroundImage.slice(5, -2) || "";
+  $("#sp-titel").textContent = f.titel; $("#sp-sub").textContent = [kopf, datum(f.datum), f.status === "da" ? "vom Server" : "direkt vom Anbieter"].filter(Boolean).join(" · ");
+  $("#spieler").hidden = false; document.body.classList.add("mit-spieler");
+  const pos = +lager("pos:" + id) || 0;
+  sp.onloadedmetadata = () => { if (pos > 5 && pos < sp.duration - 10) sp.currentTime = pos; };
+  sp.playbackRate = +(lager("tempo") || 1); $("#sp-tempo").textContent = sp.playbackRate.toLocaleString("de-DE") + "×";
+  sp.play().catch(() => {});
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: f.titel, artist: kopf, artwork: f.cover ? [{src: f.cover}] : []});
+}
+function spUmschalten() { sp.paused ? sp.play() : sp.pause(); }
+function spSpringen(s) { sp.currentTime = Math.max(0, Math.min((sp.duration || 0) - 1, sp.currentTime + s)); }
+function spTempo() { const t = [1, 1.25, 1.5, 1.75, 2, 0.75], n = t[(t.indexOf(sp.playbackRate) + 1) % t.length]; sp.playbackRate = n; lager("tempo", n); $("#sp-tempo").textContent = n.toLocaleString("de-DE") + "×"; }
+function spZu() { sp.pause(); $("#spieler").hidden = true; document.body.classList.remove("mit-spieler"); }
+sp.onplay = () => $("#sp-knopf").textContent = "❚❚"; sp.onpause = () => $("#sp-knopf").textContent = "▶";
+let spZiehen = false;
+$("#sp-lage").oninput = () => { spZiehen = true; $("#sp-jetzt").textContent = mmss($("#sp-lage").value / 1000 * sp.duration); };
+$("#sp-lage").onchange = () => { sp.currentTime = $("#sp-lage").value / 1000 * sp.duration; spZiehen = false; };
+sp.ontimeupdate = () => {
+  if (!sp.duration) return;
+  if (!spZiehen) { $("#sp-lage").value = sp.currentTime / sp.duration * 1000; $("#sp-jetzt").textContent = mmss(sp.currentTime); }
+  $("#sp-rest").textContent = "-" + mmss(sp.duration - sp.currentTime);
+  if (spJetzt && Math.floor(sp.currentTime) % 5 === 0) lager("pos:" + spJetzt, sp.currentTime > sp.duration - 15 ? null : sp.currentTime);
+};
+sp.onerror = () => {
+  const f = sfolgen.find(x => x.id === spJetzt);
+  if (f && f.audio && !sp.src.startsWith(f.audio.slice(0, 20)) && sp.src.includes("/hb/datei")) { sp.src = f.audio; sp.play().catch(() => {}); $("#sp-sub").textContent = $("#sp-sub").textContent.replace("vom Server", "direkt vom Anbieter"); return; }
+  melden("Diese Folge lässt sich gerade nicht abspielen.");
+};
+document.addEventListener("keydown", e => { if (e.code === "Space" && !$("#spieler").hidden && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); spUmschalten(); } });
+if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("seekbackward", () => spSpringen(-15)); navigator.mediaSession.setActionHandler("seekforward", () => spSpringen(30)); }
+// in Abwärtskompatibilität: alte Aufrufe ohne Namen
+const _auffrischen = () => { if (offen && REITER[offen.name]) sendung(offen.name, offen.id, "auffrischen"); };
+aufnahmen(); setInterval(aufnahmen, 10000);
+const start = document.querySelector(`.segment button[data-teil="${location.hash.slice(1)}"]`);
+if (start) start.click();
+document.querySelectorAll(".segment button").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.teil); aufnahmen(); b.scrollIntoView({block: "nearest", inline: "center", behavior: "smooth"}); }));
+if (start) start.scrollIntoView({block: "nearest", inline: "center"});
+</script>
+</body>
+</html>

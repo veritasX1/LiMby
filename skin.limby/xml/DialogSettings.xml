@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Small settings dialogs (audio/video during playback, PVR): glass sheet from the right. -->
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<controls>
+		<include>Abdunkeln</include>
+		<control type="group">
+			<include>BlattAuf</include>
+			<include>Blatt</include>
+			<include content="BlattTitel"><param name="id" value="2" /></include>
+			<control type="grouplist" id="5">
+				<left>512</left>
+				<top>108</top>
+				<width>408</width>
+				<height>496</height>
+				<itemgap>4</itemgap>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<onup>5</onup>
+				<ondown>9000</ondown>
+			</control>
+			<include content="Einstellungsvorlagen"><param name="breite" value="408" /><param name="radiox" value="362" /></include>
+			<control type="grouplist" id="9000">
+				<left>520</left>
+				<top>616</top>
+				<width>392</width>
+				<height>64</height>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<onup>5</onup>
+				<include content="AlarmKnopf"><param name="id" value="28" /></include>
+				<include content="AlarmKnopf"><param name="id" value="29" /></include>
+				<include content="AlarmKnopf"><param name="id" value="30" /></include>
+			</control>
+		</control>
+	</controls>
+</window>

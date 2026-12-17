@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<settings>
+	<setting id="bildformat" type="text" label="Bildformat" default="16:9"/>
+	<setting id="aufnahme_adresse" type="text" label="Aufnahme-Server (z. B. http://server:8775)" default=""/>
+	<setting id="aufnahme_token" type="text" option="hidden" label="Aufnahme-Server: Schlüssel" default=""/>
+</settings>

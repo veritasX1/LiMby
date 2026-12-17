@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fernbedienung beim Abspielen wie in der Emby-App -->
+<keymap>
+	<!-- Olaf 01.11.: volume belongs to the TV's own remote (CRT); Kodi must not change it.
+	     The Alexa key opens the programme guide everywhere. -->
+	<global>
+		<keyboard>
+			<volume_up>noop</volume_up>
+			<volume_down>noop</volume_down>
+			<volume_mute>noop</volume_mute>
+			<browser_search>ActivateWindow(TVGuide)</browser_search>
+		</keyboard>
+	</global>
+	<FullscreenVideo>
+		<keyboard>
+			<left>Seek(-10)</left>
+			<right>Seek(30)</right>
+			<up>OSD</up>
+			<down>OSD</down>
+			<return>OSD</return>
+			<enter>OSD</enter>
+			<menu>OSD</menu>
+			<backspace>Stop</backspace>
+			<escape>Stop</escape>
+			<browser_back>Stop</browser_back>
+			<play_pause>PlayPause</play_pause>
+			<rewind>Seek(-10)</rewind>
+			<fastforward>Seek(30)</fastforward>
+			<!-- own channels (Abendprogramm, playlists) play as video: the helper zaps only there -->
+			<volume_up>RunScript(script.limby.helfer,taste,hoch)</volume_up>
+			<volume_down>RunScript(script.limby.helfer,taste,runter)</volume_down>
+			<volume_mute>RunScript(script.limby.helfer,taste,zufall)</volume_mute>
+		</keyboard>
+	</FullscreenVideo>
+	<FullscreenLiveTV>
+		<keyboard>
+			<up>ChannelUp</up>
+			<down>ChannelDown</down>
+			<left>OSD</left>
+			<right>OSD</right>
+			<return>OSD</return>
+			<enter>OSD</enter>
+			<menu>OSD</menu>
+			<backspace>Stop</backspace>
+			<escape>Stop</escape>
+			<browser_back>Stop</browser_back>
+			<play_pause>PlayPause</play_pause>
+			<!-- Olaf 01.11.: louder = next channel, quieter = previous, mute = a random one of the group -->
+			<volume_up>ChannelUp</volume_up>
+			<volume_down>ChannelDown</volume_down>
+			<volume_mute>RunScript(script.limby.helfer,taste,zufall)</volume_mute>
+		</keyboard>
+	</FullscreenLiveTV>
+	<TVChannels>
+		<keyboard>
+			<right>ActivateWindow(TVGuide)</right>
+			<menu>ActivateWindow(TVGuide)</menu>
+		</keyboard>
+	</TVChannels>
+	<VirtualKeyboard>
+		<keyboard>
+			<backspace>Back</backspace>
+			<escape>Back</escape>
+			<browser_back>Back</browser_back>
+		</keyboard>
+	</VirtualKeyboard>
+</keymap>

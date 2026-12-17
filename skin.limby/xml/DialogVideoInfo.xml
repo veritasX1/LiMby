@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Detail page as in the reference app (DetailActivity): full-screen picture, text bottom left, capsule buttons.
+     Button ids stay above 200: Kodi acts on its own ids here (8 play, 9 resume, 10 thumb, 11 trailer, 12 fanart). -->
+<window>
+	<defaultcontrol always="true">100</defaultcontrol>
+	<!-- resume time for the label (ListItem.ResumeTime is empty for Emby items) and focus on "Fortsetzen" -->
+	<onload>RunScript(script.limby.helfer,detail,$INFO[ListItem.DBType],$INFO[ListItem.DBID])</onload>
+	<controls>
+		<include>Hintergrund</include>
+		<control type="image">
+			<width>960</width>
+			<height>720</height>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$VAR[DetailBild]</texture>
+			<animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+		</control>
+		<!-- scrims so white text always sits on dark ground -->
+		<control type="image">
+			<width>720</width>
+			<height>720</height>
+			<texture>verlauf_links.png</texture>
+		</control>
+		<control type="image">
+			<top>240</top>
+			<width>960</width>
+			<height>480</height>
+			<texture>verlauf_unten.png</texture>
+		</control>
+
+		<control type="group">
+			<left>64</left>
+			<width>640</width>
+			<animation effect="slide" start="0,20" end="0,0" time="250" tween="cubic" easing="out">WindowOpen</animation>
+			<animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+			<!-- text column grows downwards from the title; height auto keeps the gaps even -->
+			<control type="grouplist">
+				<top>200</top>
+				<width>640</width>
+				<height>360</height>
+				<itemgap>8</itemgap>
+				<align>bottom</align>
+				<control type="textbox">
+					<width>640</width>
+					<height>auto</height>
+					<font>titel</font>
+					<textcolor>text</textcolor>
+					<label>$VAR[DetailTitel]</label>
+				</control>
+				<control type="label">
+					<width>640</width>
+					<height>30</height>
+					<font>text_fett</font>
+					<textcolor>text</textcolor>
+					<scroll>false</scroll>
+					<label>$VAR[DetailUntertitel]</label>
+					<visible>String.IsEqual(ListItem.DBType,episode)</visible>
+				</control>
+				<control type="label">
+					<width>640</width>
+					<height>34</height>
+					<font>text</font>
+					<textcolor>sekundaer</textcolor>
+					<scroll>false</scroll>
+					<label>$VAR[DetailAngaben]</label>
+				</control>
+				<control type="textbox">
+					<width>640</width>
+					<height>116</height>
+					<font>text</font>
+					<textcolor>sekundaer</textcolor>
+					<autoscroll>false</autoscroll>
+					<label>$INFO[ListItem.Plot]</label>
+				</control>
+			</control>
+			<control type="grouplist" id="100">
+				<left>0</left>
+				<top>570</top>
+				<width>880</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<itemgap>27</itemgap>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="button" id="201">
+					<top>12</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>Fortsetzen$INFO[Window(movieinformation).Property(limby.ab), ab ,]</label>
+					<onclick condition="String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(ListItem.DBID,0)">RunScript(script.limby.helfer,folge,$INFO[ListItem.DBID],resume)</onclick>
+					<onclick condition="!String.IsEqual(ListItem.DBType,episode) | !Integer.IsGreater(ListItem.DBID,0)">PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+					<onclick>Dialog.Close(movieinformation,true)</onclick>
+					<visible>[ListItem.IsResumable | !String.IsEmpty(Window(movieinformation).Property(limby.ab))] + !String.IsEqual(ListItem.DBType,tvshow)</visible>
+				</control>
+				<control type="button" id="202">
+					<top>12</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>$VAR[DetailAbspielen]</label>
+					<onclick condition="String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(ListItem.DBID,0)">RunScript(script.limby.helfer,folge,$INFO[ListItem.DBID])</onclick>
+					<onclick condition="!String.IsEqual(ListItem.DBType,episode) | !Integer.IsGreater(ListItem.DBID,0)">PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick>
+					<onclick>Dialog.Close(movieinformation,true)</onclick>
+					<visible>!String.IsEqual(ListItem.DBType,tvshow)</visible>
+				</control>
+				<control type="button" id="203">
+					<top>12</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>Folgen ansehen</label>
+					<onclick>ActivateWindow(Videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick>
+					<onclick>Dialog.Close(movieinformation,true)</onclick>
+					<visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+				</control>
+				<control type="button" id="204">
+					<top>12</top>
+					<width>auto</width>
+					<include>Knopf</include>
+					<label>Hinzufügen …</label>
+					<onclick>RunScript(script.limby.helfer,hinzufuegen,$INFO[ListItem.DBType],$INFO[ListItem.DBID])</onclick>
+					<visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow)] + Integer.IsGreater(ListItem.DBID,0)</visible>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>
