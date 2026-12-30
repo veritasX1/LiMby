@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_version" name="Von der Idee zur Version" targetNamespace="https://lisoftware.de/ueber/bpmn" exporter="LiSoftware" exporterVersion="1.0">
+<bpmn:collaboration id="K_version"><bpmn:documentation>Eine Idee wird zur Anforderung, gegengelesen, gebaut und geprüft. Die Qualitätssicherung prüft die Nachweise, die Abteilungen empfehlen, und die Projektleitung entscheidet über die Freigabe.</bpmn:documentation><bpmn:participant id="T_li" name="LiSoftware" processRef="P_li"/></bpmn:collaboration>
+<bpmn:process id="P_li" name="LiSoftware" isExecutable="false">
+<bpmn:laneSet id="L_li"><bpmn:lane id="B_pl" name="Projektleitung"><bpmn:flowNodeRef>s</bpmn:flowNodeRef><bpmn:flowNodeRef>pl1</bpmn:flowNodeRef><bpmn:flowNodeRef>g2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_anf" name="Anforderungen"><bpmn:flowNodeRef>anf1</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_arc" name="Architektur"><bpmn:flowNodeRef>arc1</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_ent" name="Entwicklung"><bpmn:flowNodeRef>ent1</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_kon" name="Konfiguration und Bau"><bpmn:flowNodeRef>kon1</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_bet" name="Betrieb und Auslieferung"><bpmn:flowNodeRef>kon2</bpmn:flowNodeRef><bpmn:flowNodeRef>z</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_pru" name="Prüfung"><bpmn:flowNodeRef>pru1</bpmn:flowNodeRef><bpmn:flowNodeRef>g1</bpmn:flowNodeRef><bpmn:flowNodeRef>pru2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_qs" name="Qualitätssicherung"><bpmn:flowNodeRef>qs1</bpmn:flowNodeRef></bpmn:lane></bpmn:laneSet>
+<bpmn:startEvent id="s" name="Idee"><bpmn:outgoing>F1_s_anf1</bpmn:outgoing></bpmn:startEvent>
+<bpmn:task id="anf1" name="Anforderung mit Abnahme schreiben"><bpmn:incoming>F1_s_anf1</bpmn:incoming><bpmn:outgoing>F2_anf1_arc1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="arc1" name="Gegenlesen und entwerfen"><bpmn:incoming>F2_anf1_arc1</bpmn:incoming><bpmn:outgoing>F3_arc1_ent1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="ent1" name="Bauen und eigene Tests schreiben"><bpmn:incoming>F3_arc1_ent1</bpmn:incoming><bpmn:incoming>F8_g1_ent1</bpmn:incoming><bpmn:incoming>F13_g2_ent1</bpmn:incoming><bpmn:outgoing>F4_ent1_kon1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="kon1" name="Paket und Prüfsummen erzeugen"><bpmn:incoming>F4_ent1_kon1</bpmn:incoming><bpmn:outgoing>F5_kon1_pru1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="pru1" name="Unabhängig prüfen"><bpmn:incoming>F5_kon1_pru1</bpmn:incoming><bpmn:outgoing>F6_pru1_g1</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="g1" name="Bestanden?"><bpmn:incoming>F6_pru1_g1</bpmn:incoming><bpmn:outgoing>F7_g1_qs1</bpmn:outgoing><bpmn:outgoing>F8_g1_ent1</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="qs1" name="Nachweise prüfen"><bpmn:incoming>F7_g1_qs1</bpmn:incoming><bpmn:outgoing>F9_qs1_pru2</bpmn:outgoing></bpmn:task>
+<bpmn:task id="pru2" name="Bericht mit Empfehlungen aller Abteilungen"><bpmn:incoming>F9_qs1_pru2</bpmn:incoming><bpmn:outgoing>F10_pru2_pl1</bpmn:outgoing></bpmn:task>
+<bpmn:task id="pl1" name="Über die Freigabe entscheiden"><bpmn:incoming>F10_pru2_pl1</bpmn:incoming><bpmn:outgoing>F11_pl1_g2</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="g2" name="Freigegeben?"><bpmn:incoming>F11_pl1_g2</bpmn:incoming><bpmn:outgoing>F12_g2_kon2</bpmn:outgoing><bpmn:outgoing>F13_g2_ent1</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:task id="kon2" name="Veröffentlichen"><bpmn:incoming>F12_g2_kon2</bpmn:incoming><bpmn:outgoing>F14_kon2_z</bpmn:outgoing></bpmn:task>
+<bpmn:endEvent id="z" name="Version"><bpmn:incoming>F14_kon2_z</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F1_s_anf1" sourceRef="s" targetRef="anf1"/>
+<bpmn:sequenceFlow id="F2_anf1_arc1" sourceRef="anf1" targetRef="arc1"/>
+<bpmn:sequenceFlow id="F3_arc1_ent1" sourceRef="arc1" targetRef="ent1"/>
+<bpmn:sequenceFlow id="F4_ent1_kon1" sourceRef="ent1" targetRef="kon1"/>
+<bpmn:sequenceFlow id="F5_kon1_pru1" sourceRef="kon1" targetRef="pru1"/>
+<bpmn:sequenceFlow id="F6_pru1_g1" sourceRef="pru1" targetRef="g1"/>
+<bpmn:sequenceFlow id="F7_g1_qs1" name="ja" sourceRef="g1" targetRef="qs1"/>
+<bpmn:sequenceFlow id="F8_g1_ent1" name="nein" sourceRef="g1" targetRef="ent1"/>
+<bpmn:sequenceFlow id="F9_qs1_pru2" sourceRef="qs1" targetRef="pru2"/>
+<bpmn:sequenceFlow id="F10_pru2_pl1" sourceRef="pru2" targetRef="pl1"/>
+<bpmn:sequenceFlow id="F11_pl1_g2" sourceRef="pl1" targetRef="g2"/>
+<bpmn:sequenceFlow id="F12_g2_kon2" name="ja" sourceRef="g2" targetRef="kon2"/>
+<bpmn:sequenceFlow id="F13_g2_ent1" name="nein oder Auflagen" sourceRef="g2" targetRef="ent1"/>
+<bpmn:sequenceFlow id="F14_kon2_z" sourceRef="kon2" targetRef="z"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D_version"><bpmndi:BPMNPlane id="E_version" bpmnElement="K_version">
+<bpmndi:BPMNShape id="T_li_di" bpmnElement="T_li" isHorizontal="true"><dc:Bounds x="10" y="10" width="1932" height="896"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_pl_di" bpmnElement="B_pl" isHorizontal="true"><dc:Bounds x="40" y="10" width="1902" height="118"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_anf_di" bpmnElement="B_anf" isHorizontal="true"><dc:Bounds x="40" y="128" width="1902" height="104"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_arc_di" bpmnElement="B_arc" isHorizontal="true"><dc:Bounds x="40" y="232" width="1902" height="104"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_ent_di" bpmnElement="B_ent" isHorizontal="true"><dc:Bounds x="40" y="336" width="1902" height="118"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_kon_di" bpmnElement="B_kon" isHorizontal="true"><dc:Bounds x="40" y="454" width="1902" height="104"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_bet_di" bpmnElement="B_bet" isHorizontal="true"><dc:Bounds x="40" y="558" width="1902" height="104"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_pru_di" bpmnElement="B_pru" isHorizontal="true"><dc:Bounds x="40" y="662" width="1902" height="140"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_qs_di" bpmnElement="B_qs" isHorizontal="true"><dc:Bounds x="40" y="802" width="1902" height="104"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="274" y="51" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="237" y="91" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="anf1_di" bpmnElement="anf1"><dc:Bounds x="348" y="140" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="arc1_di" bpmnElement="arc1"><dc:Bounds x="480" y="244" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ent1_di" bpmnElement="ent1"><dc:Bounds x="612" y="355" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="kon1_di" bpmnElement="kon1"><dc:Bounds x="744" y="466" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pru1_di" bpmnElement="pru1"><dc:Bounds x="876" y="692" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true"><dc:Bounds x="1059" y="707" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1029" y="687" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="qs1_di" bpmnElement="qs1"><dc:Bounds x="1140" y="814" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pru2_di" bpmnElement="pru2"><dc:Bounds x="1272" y="692" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pl1_di" bpmnElement="pl1"><dc:Bounds x="1404" y="29" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="g2_di" bpmnElement="g2" isMarkerVisible="true"><dc:Bounds x="1587" y="44" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1557" y="24" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="kon2_di" bpmnElement="kon2"><dc:Bounds x="1668" y="570" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="z_di" bpmnElement="z"><dc:Bounds x="1858" y="592" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1821" y="632" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F1_s_anf1_di" bpmnElement="F1_s_anf1"><di:waypoint x="310" y="69"/><di:waypoint x="424" y="69"/><di:waypoint x="424" y="140"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F2_anf1_arc1_di" bpmnElement="F2_anf1_arc1"><di:waypoint x="500" y="180"/><di:waypoint x="556" y="180"/><di:waypoint x="556" y="244"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F3_arc1_ent1_di" bpmnElement="F3_arc1_ent1"><di:waypoint x="632" y="284"/><di:waypoint x="688" y="284"/><di:waypoint x="688" y="355"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F4_ent1_kon1_di" bpmnElement="F4_ent1_kon1"><di:waypoint x="764" y="395"/><di:waypoint x="820" y="395"/><di:waypoint x="820" y="466"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F5_kon1_pru1_di" bpmnElement="F5_kon1_pru1"><di:waypoint x="896" y="506"/><di:waypoint x="952" y="506"/><di:waypoint x="952" y="692"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F6_pru1_g1_di" bpmnElement="F6_pru1_g1"><di:waypoint x="1028" y="732"/><di:waypoint x="1059" y="732"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F7_g1_qs1_di" bpmnElement="F7_g1_qs1"><di:waypoint x="1109" y="732"/><di:waypoint x="1216" y="732"/><di:waypoint x="1216" y="814"/><bpmndi:BPMNLabel><dc:Bounds x="1065" y="711" width="130" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F8_g1_ent1_di" bpmnElement="F8_g1_ent1"><di:waypoint x="1084" y="757"/><di:waypoint x="1084" y="790"/><di:waypoint x="688" y="790"/><di:waypoint x="688" y="435"/><bpmndi:BPMNLabel><dc:Bounds x="795" y="769" width="130" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F9_qs1_pru2_di" bpmnElement="F9_qs1_pru2"><di:waypoint x="1292" y="854"/><di:waypoint x="1348" y="854"/><di:waypoint x="1348" y="772"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F10_pru2_pl1_di" bpmnElement="F10_pru2_pl1"><di:waypoint x="1424" y="732"/><di:waypoint x="1480" y="732"/><di:waypoint x="1480" y="109"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F11_pl1_g2_di" bpmnElement="F11_pl1_g2"><di:waypoint x="1556" y="69"/><di:waypoint x="1587" y="69"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F12_g2_kon2_di" bpmnElement="F12_g2_kon2"><di:waypoint x="1637" y="69"/><di:waypoint x="1744" y="69"/><di:waypoint x="1744" y="570"/><bpmndi:BPMNLabel><dc:Bounds x="1593" y="48" width="130" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F13_g2_ent1_di" bpmnElement="F13_g2_ent1"><di:waypoint x="1612" y="94"/><di:waypoint x="1612" y="371"/><di:waypoint x="764" y="371"/><bpmndi:BPMNLabel><dc:Bounds x="1151" y="350" width="130" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F14_kon2_z_di" bpmnElement="F14_kon2_z"><di:waypoint x="1820" y="610"/><di:waypoint x="1858" y="610"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

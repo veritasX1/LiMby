@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_landkarte" name="Process map" targetNamespace="https://lisoftware.de/ueber/bpmn" exporter="LiSoftware" exporterVersion="1.0">
+<bpmn:collaboration id="K_landkarte"><bpmn:documentation>Management processes, the core process from requirements to delivery, and the support processes.</bpmn:documentation><bpmn:participant id="T_fue" name="Management" processRef="P_fue"/><bpmn:participant id="T_ker" name="Core process" processRef="P_ker"/><bpmn:participant id="T_unt" name="Support" processRef="P_unt"/></bpmn:collaboration>
+<bpmn:process id="P_fue" name="Management" isExecutable="false">
+<bpmn:callActivity id="man3" name="Plan and manage the project
+MAN.3"></bpmn:callActivity>
+<bpmn:callActivity id="man5" name="Manage risks
+MAN.5"></bpmn:callActivity>
+<bpmn:callActivity id="pim3" name="Improve the process
+PIM.3"></bpmn:callActivity>
+<bpmn:callActivity id="sup1" name="Assure quality
+SUP.1"></bpmn:callActivity>
+</bpmn:process>
+<bpmn:process id="P_ker" name="Core process" isExecutable="false">
+<bpmn:startEvent id="s" name="Idea"><bpmn:outgoing>F1_s_anf</bpmn:outgoing></bpmn:startEvent>
+<bpmn:callActivity id="anf" name="Requirements
+SYS.1, SWE.1"><bpmn:incoming>F1_s_anf</bpmn:incoming><bpmn:outgoing>F2_anf_arc</bpmn:outgoing></bpmn:callActivity>
+<bpmn:callActivity id="arc" name="Architecture
+SWE.2"><bpmn:incoming>F2_anf_arc</bpmn:incoming><bpmn:outgoing>F3_arc_bau</bpmn:outgoing></bpmn:callActivity>
+<bpmn:callActivity id="bau" name="Development
+SWE.3, SWE.4"><bpmn:incoming>F3_arc_bau</bpmn:incoming><bpmn:outgoing>F4_bau_pru</bpmn:outgoing></bpmn:callActivity>
+<bpmn:callActivity id="pru" name="Integration and testing
+SWE.5, SWE.6"><bpmn:incoming>F4_bau_pru</bpmn:incoming><bpmn:outgoing>F5_pru_fre</bpmn:outgoing></bpmn:callActivity>
+<bpmn:callActivity id="fre" name="Approval and delivery
+SPL.2"><bpmn:incoming>F5_pru_fre</bpmn:incoming><bpmn:outgoing>F6_fre_e</bpmn:outgoing></bpmn:callActivity>
+<bpmn:endEvent id="e" name="Release"><bpmn:incoming>F6_fre_e</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="F1_s_anf" sourceRef="s" targetRef="anf"/>
+<bpmn:sequenceFlow id="F2_anf_arc" sourceRef="anf" targetRef="arc"/>
+<bpmn:sequenceFlow id="F3_arc_bau" sourceRef="arc" targetRef="bau"/>
+<bpmn:sequenceFlow id="F4_bau_pru" sourceRef="bau" targetRef="pru"/>
+<bpmn:sequenceFlow id="F5_pru_fre" sourceRef="pru" targetRef="fre"/>
+<bpmn:sequenceFlow id="F6_fre_e" sourceRef="fre" targetRef="e"/>
+</bpmn:process>
+<bpmn:process id="P_unt" name="Support" isExecutable="false">
+<bpmn:callActivity id="sup8" name="Manage configuration
+SUP.8"></bpmn:callActivity>
+<bpmn:callActivity id="sup9" name="Resolve problems
+SUP.9"></bpmn:callActivity>
+<bpmn:callActivity id="sup10" name="Manage changes
+SUP.10"></bpmn:callActivity>
+<bpmn:callActivity id="sec" name="Check security
+OWASP"></bpmn:callActivity>
+<bpmn:callActivity id="val" name="Validate with people
+planned, VAL.1"></bpmn:callActivity>
+<bpmn:callActivity id="bet" name="Operate and back up
+ISO 12207"></bpmn:callActivity>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D_landkarte"><bpmndi:BPMNPlane id="E_landkarte" bpmnElement="K_landkarte">
+<bpmndi:BPMNShape id="T_fue_di" bpmnElement="T_fue" isHorizontal="true"><dc:Bounds x="10" y="10" width="1504" height="112"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_ker_di" bpmnElement="T_ker" isHorizontal="true"><dc:Bounds x="10" y="144" width="1504" height="128"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_unt_di" bpmnElement="T_unt" isHorizontal="true"><dc:Bounds x="10" y="294" width="1504" height="112"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="man3_di" bpmnElement="man3" isExpanded="false"><dc:Bounds x="426" y="26" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="man5_di" bpmnElement="man5" isExpanded="false"><dc:Bounds x="610" y="26" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pim3_di" bpmnElement="pim3" isExpanded="false"><dc:Bounds x="794" y="26" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sup1_di" bpmnElement="sup1" isExpanded="false"><dc:Bounds x="978" y="26" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_di" bpmnElement="s"><dc:Bounds x="300" y="190" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="263" y="230" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="anf_di" bpmnElement="anf" isExpanded="false"><dc:Bounds x="426" y="168" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="arc_di" bpmnElement="arc" isExpanded="false"><dc:Bounds x="610" y="168" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bau_di" bpmnElement="bau" isExpanded="false"><dc:Bounds x="794" y="168" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pru_di" bpmnElement="pru" isExpanded="false"><dc:Bounds x="978" y="168" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="fre_di" bpmnElement="fre" isExpanded="false"><dc:Bounds x="1162" y="168" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="e_di" bpmnElement="e"><dc:Bounds x="1404" y="190" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1367" y="230" width="110" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sup8_di" bpmnElement="sup8" isExpanded="false"><dc:Bounds x="426" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sup9_di" bpmnElement="sup9" isExpanded="false"><dc:Bounds x="610" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sup10_di" bpmnElement="sup10" isExpanded="false"><dc:Bounds x="794" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sec_di" bpmnElement="sec" isExpanded="false"><dc:Bounds x="978" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="val_di" bpmnElement="val" isExpanded="false"><dc:Bounds x="1346" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bet_di" bpmnElement="bet" isExpanded="false"><dc:Bounds x="1162" y="310" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="F1_s_anf_di" bpmnElement="F1_s_anf"><di:waypoint x="336" y="208"/><di:waypoint x="426" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F2_anf_arc_di" bpmnElement="F2_anf_arc"><di:waypoint x="578" y="208"/><di:waypoint x="610" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F3_arc_bau_di" bpmnElement="F3_arc_bau"><di:waypoint x="762" y="208"/><di:waypoint x="794" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F4_bau_pru_di" bpmnElement="F4_bau_pru"><di:waypoint x="946" y="208"/><di:waypoint x="978" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F5_pru_fre_di" bpmnElement="F5_pru_fre"><di:waypoint x="1130" y="208"/><di:waypoint x="1162" y="208"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="F6_fre_e_di" bpmnElement="F6_fre_e"><di:waypoint x="1314" y="208"/><di:waypoint x="1404" y="208"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_organisation" name="Organisation" targetNamespace="https://lisoftware.de/ueber/bpmn" exporter="LiSoftware" exporterVersion="1.0">
+<bpmn:collaboration id="K_organisation"><bpmn:documentation>Departments as lanes, with the person responsible and their tasks. BPMN has no organisation chart of its own, so lanes show responsibility.</bpmn:documentation><bpmn:participant id="T_li" name="LiSoftware" processRef="P_li"/></bpmn:collaboration>
+<bpmn:process id="P_li" name="LiSoftware" isExecutable="false">
+<bpmn:laneSet id="L_li"><bpmn:lane id="B_pl" name="Project lead
+Olaf Winkler"><bpmn:flowNodeRef>pl1</bpmn:flowNodeRef><bpmn:flowNodeRef>pl2</bpmn:flowNodeRef><bpmn:flowNodeRef>pl3</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_anf" name="Requirements
+Michelle"><bpmn:flowNodeRef>anf1</bpmn:flowNodeRef><bpmn:flowNodeRef>anf2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_arc" name="Architecture
+Claude"><bpmn:flowNodeRef>arc1</bpmn:flowNodeRef><bpmn:flowNodeRef>arc2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_and" name="Android, server, core
+Claude"><bpmn:flowNodeRef>and1</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_ubu" name="Ubuntu
+Jean-Marie"><bpmn:flowNodeRef>ubu1</bpmn:flowNodeRef><bpmn:flowNodeRef>ubu2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_pru" name="Testing
+Michelle"><bpmn:flowNodeRef>pru1</bpmn:flowNodeRef><bpmn:flowNodeRef>pru2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_kon" name="Configuration and build
+Claude"><bpmn:flowNodeRef>kon1</bpmn:flowNodeRef><bpmn:flowNodeRef>kon2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_bet" name="Operations and delivery
+Claude, Michelle"><bpmn:flowNodeRef>bet1</bpmn:flowNodeRef><bpmn:flowNodeRef>bet2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_sec" name="Security
+Michelle"><bpmn:flowNodeRef>sec1</bpmn:flowNodeRef><bpmn:flowNodeRef>sec2</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="B_qs" name="Quality assurance
+Jaques"><bpmn:flowNodeRef>qs1</bpmn:flowNodeRef><bpmn:flowNodeRef>qs2</bpmn:flowNodeRef></bpmn:lane></bpmn:laneSet>
+<bpmn:task id="pl1" name="Set goals"><bpmn:documentation>Responsible: Olaf Winkler</bpmn:documentation></bpmn:task>
+<bpmn:task id="pl2" name="Accept or reject risks"><bpmn:documentation>Responsible: Olaf Winkler</bpmn:documentation></bpmn:task>
+<bpmn:task id="pl3" name="Approve every release"><bpmn:documentation>Responsible: Olaf Winkler</bpmn:documentation></bpmn:task>
+<bpmn:task id="anf1" name="Describe requirements and acceptance"><bpmn:documentation>Responsible: Michelle, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="anf2" name="Classify defects"><bpmn:documentation>Responsible: Michelle, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="arc1" name="Design structure and interfaces"><bpmn:documentation>Responsible: Claude, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="arc2" name="Review requirements"><bpmn:documentation>Responsible: Claude, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="and1" name="Write code and unit tests"><bpmn:documentation>Responsible: Claude, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="ubu1" name="Write code and unit tests"><bpmn:documentation>Responsible: Jean-Marie, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="ubu2" name="Review major designs"><bpmn:documentation>Responsible: Jean-Marie, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="pru1" name="Test independently and record results"><bpmn:documentation>Responsible: Michelle, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="pru2" name="Write the release report"><bpmn:documentation>Responsible: Michelle, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="kon1" name="Build packages, create checksums"><bpmn:documentation>Responsible: Claude, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="kon2" name="Manage baselines and versions"><bpmn:documentation>Responsible: Claude, deputy: Jean-Marie</bpmn:documentation></bpmn:task>
+<bpmn:task id="bet1" name="Publish after approval (Claude)"><bpmn:documentation>Responsible: Claude, Michelle</bpmn:documentation></bpmn:task>
+<bpmn:task id="bet2" name="Servers, backups and monitoring (Michelle)"><bpmn:documentation>Responsible: Claude, Michelle</bpmn:documentation></bpmn:task>
+<bpmn:task id="sec1" name="Analyse threats"><bpmn:documentation>Responsible: Michelle, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="sec2" name="Check protection in the apps"><bpmn:documentation>Responsible: Michelle, deputy: Claude</bpmn:documentation></bpmn:task>
+<bpmn:task id="qs1" name="Sample every release"><bpmn:documentation>Responsible: Jaques</bpmn:documentation></bpmn:task>
+<bpmn:task id="qs2" name="Report directly to the project lead"><bpmn:documentation>Responsible: Jaques</bpmn:documentation></bpmn:task>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="D_organisation"><bpmndi:BPMNPlane id="E_organisation" bpmnElement="K_organisation">
+<bpmndi:BPMNShape id="T_li_di" bpmnElement="T_li" isHorizontal="true"><dc:Bounds x="10" y="10" width="768" height="1160"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_pl_di" bpmnElement="B_pl" isHorizontal="true"><dc:Bounds x="40" y="10" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_anf_di" bpmnElement="B_anf" isHorizontal="true"><dc:Bounds x="40" y="126" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_arc_di" bpmnElement="B_arc" isHorizontal="true"><dc:Bounds x="40" y="242" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_and_di" bpmnElement="B_and" isHorizontal="true"><dc:Bounds x="40" y="358" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_ubu_di" bpmnElement="B_ubu" isHorizontal="true"><dc:Bounds x="40" y="474" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_pru_di" bpmnElement="B_pru" isHorizontal="true"><dc:Bounds x="40" y="590" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_kon_di" bpmnElement="B_kon" isHorizontal="true"><dc:Bounds x="40" y="706" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_bet_di" bpmnElement="B_bet" isHorizontal="true"><dc:Bounds x="40" y="822" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_sec_di" bpmnElement="B_sec" isHorizontal="true"><dc:Bounds x="40" y="938" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="B_qs_di" bpmnElement="B_qs" isHorizontal="true"><dc:Bounds x="40" y="1054" width="738" height="116"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pl1_di" bpmnElement="pl1"><dc:Bounds x="242" y="28" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pl2_di" bpmnElement="pl2"><dc:Bounds x="426" y="28" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pl3_di" bpmnElement="pl3"><dc:Bounds x="610" y="28" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="anf1_di" bpmnElement="anf1"><dc:Bounds x="242" y="144" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="anf2_di" bpmnElement="anf2"><dc:Bounds x="426" y="144" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="arc1_di" bpmnElement="arc1"><dc:Bounds x="242" y="260" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="arc2_di" bpmnElement="arc2"><dc:Bounds x="426" y="260" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="and1_di" bpmnElement="and1"><dc:Bounds x="242" y="376" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ubu1_di" bpmnElement="ubu1"><dc:Bounds x="242" y="492" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="ubu2_di" bpmnElement="ubu2"><dc:Bounds x="426" y="492" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pru1_di" bpmnElement="pru1"><dc:Bounds x="242" y="608" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="pru2_di" bpmnElement="pru2"><dc:Bounds x="426" y="608" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="kon1_di" bpmnElement="kon1"><dc:Bounds x="242" y="724" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="kon2_di" bpmnElement="kon2"><dc:Bounds x="426" y="724" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bet1_di" bpmnElement="bet1"><dc:Bounds x="242" y="840" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bet2_di" bpmnElement="bet2"><dc:Bounds x="426" y="840" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sec1_di" bpmnElement="sec1"><dc:Bounds x="242" y="956" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sec2_di" bpmnElement="sec2"><dc:Bounds x="426" y="956" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="qs1_di" bpmnElement="qs1"><dc:Bounds x="242" y="1072" width="152" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="qs2_di" bpmnElement="qs2"><dc:Bounds x="426" y="1072" width="152" height="80"/></bpmndi:BPMNShape>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
